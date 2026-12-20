@@ -1,0 +1,8 @@
+# Colab CPU, ttsim Wormhole, 2026-12-20 14:24 UTC
+RESULT versions: ttnn 0.72.0 | torch 2.16.0+cpu | ttsim v1.9.1 wh | sfpi 7.52.0
+RESULT BF16 format only (CPU)     total 2.86e-03 | gain 0.99989 | without gain 2.86e-03 | finite True
+RESULT add                        total 1.67e-03 | gain 1.00000 | without gain 1.67e-03 | finite True
+RESULT rms_norm default           total 7.64e-03 | gain 1.00573 | without gain 5.02e-03 | finite True
+RESULT rms_norm HiFi4, 16-bit dest total 7.45e-03 | gain 1.00541 | without gain 5.10e-03 | finite True
+RESULT rms_norm HiFi4, FP32 dest  total 1.42e-02 | gain 1.01374 | without gain 3.63e-03 | finite True
+RESULT phase 0: all operations executed

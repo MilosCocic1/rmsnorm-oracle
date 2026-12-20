@@ -1,0 +1,14 @@
+private/
+references/
+*.pdf
+*.pt
+*.zip
+*_trace.json
+.venv/
+__pycache__/
+*.egg-info/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
