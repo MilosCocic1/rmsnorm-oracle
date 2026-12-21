@@ -1,0 +1,7 @@
+# Exact CI environment: Python 3.12 on Linux, CPU-only torch.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.14.1+cpu
+numpy==2.5.5  # torch warns "Failed to initialize NumPy" without it
+pytest==9.2.0
+ruff==0.17.8
+mypy==2.5.0
