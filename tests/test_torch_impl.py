@@ -3,6 +3,7 @@ from collections.abc import Callable
 import pytest
 import torch
 
+from rmsnorm_oracle.error_budget import error_bound
 from rmsnorm_oracle.reference import rms_norm_reference
 from rmsnorm_oracle.torch_impl import rms_norm_fused, rms_norm_original
 
@@ -14,10 +15,6 @@ DTYPES = {"fp32": torch.float32, "fp16": torch.float16, "bf16": torch.bfloat16}
 SEEDS = [0, 1, 2, 3, 4]
 HIDDEN = 576
 EPS = 1e-5
-# Placeholder until the derived error budget (step 5). About three times the worst case of a
-# 576-term FP32 sum, (n - 1) * 2**-24 = 3.4e-5; the output error is that of the scale factor
-# plus a few roundings, so a relative bound per element is meaningful.
-LOOSE_RTOL_FP32 = 1e-4
 
 
 def inputs(dtype: torch.dtype, seed: int, scale: float = 1.0) -> tuple[torch.Tensor, torch.Tensor]:
@@ -72,10 +69,11 @@ def test_repeated_calls_are_bit_identical(impl: Impl, dtype: torch.dtype, seed: 
 
 @pytest.mark.parametrize("seed", SEEDS)
 @pytest.mark.parametrize("impl", IMPLS.values(), ids=IMPLS.keys())
-def test_fp32_matches_reference_loosely(impl: Impl, seed: int) -> None:
+def test_fp32_matches_reference(impl: Impl, seed: int) -> None:
     x, w = inputs(torch.float32, seed)
     expected = rms_norm_reference(x, w, EPS)
-    torch.testing.assert_close(impl(x, w, EPS).double(), expected, rtol=LOOSE_RTOL_FP32, atol=0.0)
+    rtol = error_bound(torch.float32, HIDDEN, w.abs().max().item())
+    torch.testing.assert_close(impl(x, w, EPS).double(), expected, rtol=rtol, atol=0.0)
 
 
 @pytest.mark.parametrize(
