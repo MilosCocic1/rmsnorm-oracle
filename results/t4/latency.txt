@@ -1,0 +1,28 @@
+Tesla T4 run at commit 9fb6452ac61392eba7a5cd591e57d49f82069531: Tesla T4, torch 2.14.1+cu130, transformers 5.27.1
+valid: True
+
+H2 ITL, eager, fp32: p50 / p90 ms
+  original     35.04 /    48.54
+  fused        29.41 /    39.35
+  control      34.80 /    49.90
+  reduction +16.1%; per-round original/fused 1.187 [p10 0.926, p90 1.518]; control deviation 0.7%
+H2 ITL, eager, fp16: p50 / p90 ms
+  original     39.22 /    52.80
+  fused        31.50 /    44.97
+  control      39.40 /    54.78
+  reduction +19.7%; per-round original/fused 1.259 [p10 1.005, p90 1.305]; control deviation 0.5%
+H3 step, compiled, fp32: p50 / p90 ms
+  original     12.83 /    17.20
+  fused        12.92 /    19.26
+  control      12.78 /    18.47
+  reduction -0.7%; per-round original/fused 0.996 [p10 0.923, p90 1.032]; control deviation 0.4%
+H3 step, compiled, fp16: p50 / p90 ms
+  original     13.27 /    19.26
+  fused        13.26 /    19.13
+  control      13.18 /    19.28
+  reduction +0.1%; per-round original/fused 1.003 [p10 0.948, p90 1.040]; control deviation 0.7%
+H4 original fp32: failed none
+H4 fused fp32: failed none
+H4 original fp16: failed none
+H4 fused fp16: failed none
+decisions: {"H2_fp32": "success", "H3": {"fp32": {"decision": "supported", "direction": "fused longer"}, "fp16": {"decision": "supported", "direction": "fused shorter"}}}
