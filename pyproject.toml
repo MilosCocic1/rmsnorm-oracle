@@ -19,6 +19,7 @@ classifiers = [
 
 [project.optional-dependencies]
 dev = ["pytest", "ruff", "mypy"]
+hf = ["transformers>=5.27,<6"]
 
 [tool.hatch.version]
 path = "src/rmsnorm_oracle/__init__.py"

@@ -5,3 +5,4 @@ numpy==2.5.5  # torch warns "Failed to initialize NumPy" without it
 pytest==9.2.0
 ruff==0.17.8
 mypy==2.5.0
+transformers==5.27.1  # the [hf] group; pinned here because the package is installed with --no-deps
