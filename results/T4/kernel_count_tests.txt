@@ -1,0 +1,32 @@
+# Colab Tesla T4, 2026-12-22, commit 0467541, `pytest -m gpu -v -ra`
+Tesla T4, 580.82.07
+3.13.18 2.14.1+cu130 Tesla T4
+/content/rmsnorm-oracle
+0467541 (HEAD -> main, origin/main, origin/HEAD) test(gpu): count kernels per rmsnorm call
+  Installing build dependencies ... done
+  Checking if build backend supports build_editable ... done
+  Getting requirements to build editable ... done
+  Installing backend dependencies ... done
+  Preparing editable metadata (pyproject.toml) ... done
+  Building editable for rmsnorm-oracle (pyproject.toml) ... done
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /content/rmsnorm-oracle
+configfile: pyproject.toml
+testpaths: tests
+plugins: langsmith-0.17.0, anyio-4.16.0, platformdirs-4.15.1, typeguard-4.7.0
+collected 630 items / 620 deselected / 10 selected                             
+
+tests/test_gpu_kernel_count.py::test_kernels_per_call[original-fp32-decode] PASSED [ 10%]
+tests/test_gpu_kernel_count.py::test_kernels_per_call[original-fp32-prefill] PASSED [ 20%]
+tests/test_gpu_kernel_count.py::test_kernels_per_call[original-fp16-decode] PASSED [ 30%]
+tests/test_gpu_kernel_count.py::test_kernels_per_call[original-fp16-prefill] PASSED [ 40%]
+tests/test_gpu_kernel_count.py::test_kernels_per_call[fused-fp32-decode] PASSED [ 50%]
+tests/test_gpu_kernel_count.py::test_kernels_per_call[fused-fp32-prefill] PASSED [ 60%]
+tests/test_gpu_kernel_count.py::test_kernels_per_call[fused-fp16-decode] PASSED [ 70%]
+tests/test_gpu_kernel_count.py::test_kernels_per_call[fused-fp16-prefill] PASSED [ 80%]
+tests/test_gpu_kernel_count.py::test_fused_non_contiguous_input_adds_a_copy[fp32] PASSED [ 90%]
+tests/test_gpu_kernel_count.py::test_fused_non_contiguous_input_adds_a_copy[fp16] PASSED [100%]
+
+====================== 10 passed, 620 deselected in 7.23s ======================
