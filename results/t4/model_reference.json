@@ -1,0 +1,72 @@
+{
+  "files": {
+    "inputs.pt": "463953bf675ca488eea51033b64d92dcae554ef65ae959a7753c31aae601eb47",
+    "layers.pt": "ab5cb54c383587aaa587e4fe2282327a0a5d235d1aa29656132327eb2ed5e4b9",
+    "losses.pt": "f9b161606f505fb1f0a78e6ef2b6b82decd47577c32e86038cd0183b9785d936"
+  },
+  "model": {
+    "id": "HuggingFaceTB/SmolLM2-135M",
+    "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2"
+  },
+  "tokenizer_revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+  "weights_sha256": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+  "dataset": {
+    "id": "Salesforce/wikitext",
+    "config": "wikitext-2-raw-v1",
+    "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "split": "test"
+  },
+  "stream_tokens": 304986,
+  "window_starts": [
+    0,
+    7168,
+    14848,
+    22528,
+    30208,
+    37888,
+    45568,
+    53248,
+    60928,
+    68096,
+    75776,
+    83456,
+    91136,
+    98816,
+    106496,
+    114176,
+    121856,
+    129024,
+    136704,
+    144384,
+    152064,
+    159744,
+    167424,
+    175104,
+    182784,
+    189952,
+    197632,
+    205312,
+    212992,
+    220672,
+    228352,
+    236032,
+    243712,
+    250880,
+    258560,
+    266240,
+    273920,
+    281600,
+    289280,
+    296960
+  ],
+  "perplexity_prefill": 21.156043697115443,
+  "perplexity_decode": 24.7647646506466,
+  "versions": {
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.27.1",
+    "datasets": "5.2.0"
+  },
+  "device": "cpu",
+  "dtype": "float32"
+}
