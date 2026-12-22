@@ -133,4 +133,4 @@ needs a new preregistration committed before it.
 Batch sizes above 1, prompts other than the fixed 256 tokens, prefill latency, other GPUs and
 other torch versions.
 
-Committed before measurement: <commit hash>
+Committed before measurement: 213e90564e99f37dab65eed710518d19401a7c1e
