@@ -53,6 +53,8 @@ convention = "numpy"
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["D"]
+# Command-line scripts report progress on stdout.
+"scripts/**" = ["T20"]
 
 [tool.ruff.format]
 docstring-code-format = true
