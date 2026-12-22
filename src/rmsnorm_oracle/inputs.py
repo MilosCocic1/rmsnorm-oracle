@@ -8,7 +8,7 @@ import torch
 HIDDEN = 576
 TOKENS = 8
 FP16_MAX = 65504.0
-# Week 5: the largest activation of SmolLM2-135M (layer 12, token 0, channel 507).
+# The largest activation of SmolLM2-135M (layer 12, token 0, channel 507).
 LARGE_VALUE = 19453.0
 LARGE_CHANNEL = 507
 

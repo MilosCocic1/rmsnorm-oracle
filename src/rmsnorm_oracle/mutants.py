@@ -1,7 +1,7 @@
 """Deliberately wrong RMSNorm implementations; a check that passes one of them is not a check.
 
 Each mutant has the signature of the real implementations, ``(x, weight, eps) -> Tensor``,
-and models one bug. The first five come from week 7 of the study repo (``mutanti.py``).
+and models one bug that a correctness check must catch.
 """
 
 from collections.abc import Callable

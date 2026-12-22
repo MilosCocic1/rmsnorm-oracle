@@ -1,10 +1,8 @@
 """CUDA kernels launched per RMSNorm call, counted from the profiler trace (Colab T4).
 
-Expected counts come from week 7 of the study repo (``week_7/t4_rezultati/o2_put.txt`` at
-commit 023f3db38a71e81210e3a8bef4809c9ee4485d0e), measured with torch 2.14.1+cu130. They are
-tied to that version: after an upgrade they must be measured again, not edited to pass.
-Counting follows week 7: three warm-up calls, one profiled call, and only trace events with
-category ``kernel`` (memory copies are not kernels).
+The expected counts hold for torch 2.14.1+cu130; after an upgrade they must be measured
+again, not edited to pass. Counting: three warm-up calls, one profiled call, and only trace
+events with category ``kernel`` (memory copies are not kernels).
 """
 
 import json
@@ -67,7 +65,7 @@ def test_kernels_per_call(impl: str, dtype: str, shape: tuple[int, ...], tmp_pat
 
 @pytest.mark.parametrize("dtype", DTYPES)
 def test_fused_non_contiguous_input_adds_a_copy(dtype: str, tmp_path: Path) -> None:
-    # Week 7: the fused kernel needs a contiguous row, so a transposed input is copied first.
+    # The fused kernel needs a contiguous row, so a transposed input is copied first.
     x = randn(1, HIDDEN, 8, dtype=DTYPES[dtype]).transpose(1, 2)
     assert not x.is_contiguous()
     w = weight(DTYPES[dtype])

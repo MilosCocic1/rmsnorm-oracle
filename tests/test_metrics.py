@@ -25,7 +25,7 @@ DTYPES = {"fp32": torch.float32, "fp16": torch.float16, "bf16": torch.bfloat16}
 IMPLS: dict[str, Impl] = {"original": rms_norm_original, "fused": rms_norm_fused}
 EPS = 1e-5
 U64 = 2.0**-53
-GOLDEN_TOKENS = 256  # the week 5 golden window
+GOLDEN_TOKENS = 256  # length of the golden prompt used for the model checks
 
 
 def golden_input(dtype: torch.dtype) -> torch.Tensor:
