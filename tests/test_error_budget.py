@@ -5,6 +5,7 @@ import torch
 
 from rmsnorm_oracle.error_budget import error_bound
 from rmsnorm_oracle.inputs import HIDDEN, INPUTS, LARGE_CHANNEL, weight
+from rmsnorm_oracle.metrics import max_relative_error
 from rmsnorm_oracle.reference import rms_norm_reference
 from rmsnorm_oracle.torch_impl import rms_norm_fused, rms_norm_original
 
@@ -16,15 +17,6 @@ DTYPES = {"fp32": torch.float32, "fp16": torch.float16, "bf16": torch.bfloat16}
 SEEDS = [0, 1, 2, 3, 4]
 # SmolLM2-135M rms_norm_eps.
 EPS = 1e-5
-
-
-def max_relative_error(y: torch.Tensor, r: torch.Tensor, dtype: torch.dtype) -> float:
-    """Return max |y - r| / max(|r|, tiny); inf if any output is not finite."""
-    y64 = y.double()
-    if not torch.isfinite(y64).all():
-        return float("inf")
-    denominator = r.abs().clamp_min(torch.finfo(dtype).tiny)
-    return ((y64 - r).abs() / denominator).max().item()
 
 
 @pytest.mark.parametrize("seed", SEEDS)

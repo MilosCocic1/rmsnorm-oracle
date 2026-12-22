@@ -4,7 +4,7 @@ from collections.abc import Callable
 import pytest
 import torch
 
-from rmsnorm_oracle.error_budget import error_bound
+from rmsnorm_oracle.error_budget import error_bound, gain_tolerance
 from rmsnorm_oracle.inputs import HIDDEN, TOKENS, normal, weight
 from rmsnorm_oracle.metrics import (
     error_metrics,
@@ -26,33 +26,6 @@ IMPLS: dict[str, Impl] = {"original": rms_norm_original, "fused": rms_norm_fused
 EPS = 1e-5
 U64 = 2.0**-53
 GOLDEN_TOKENS = 256  # the week 5 golden window
-# Chosen probability that a correct implementation exceeds the gain tolerance; not a fit.
-FALSE_ALARM = 1e-9
-
-
-def gain_tolerance(dtype: torch.dtype, hidden: int, expected: torch.Tensor) -> float:
-    """Derived bound on |gain - 1| for a correct implementation."""
-    # Model per element: actual_i = expected_i * (1 + s + d_i1 + d_i2).
-    # s: FP32 mean square and rsqrt, shared by a whole row, so it does not average out; bounded
-    #    deterministically by gamma_k, k = ceil((hidden + 3) / 2) + 2, as in error_bound. For
-    #    FP16/BF16 the FP32 product x * r adds one more u32.
-    # d_i1, d_i2: the roundings after the scale (original: cast, then * weight; fused has one),
-    #    each |d| <= u of the output dtype, independent with zero mean under round to nearest.
-    # gain - 1 = sum_i c_i (s + d_i1 + d_i2), with c_i = e_i**2 / sum(e**2), so sum(c_i) = 1.
-    # Hoeffding over the 2N terms c_i * d_ij, each in [-c_i u, c_i u]:
-    #    P(|sum| >= t) <= 2 exp(-t**2 / (4 u**2 sum(c_i**2))), so for probability p
-    #    t = 2 u sqrt(ln(2 / p) / N_eff), N_eff = sum(e**2)**2 / sum(e**4)
-    #    (N_eff = N / 3 for normal data). The random part shrinks as 1 / sqrt(N_eff); the
-    #    per-element bound does not, which is why the gain sees a small systematic scale error.
-    # Subnormal FP16 outputs have larger relative rounding, but their weight c_i is below
-    # tiny**2 / sum(e**2) and does not matter.
-    u32 = torch.finfo(torch.float32).eps / 2
-    u = torch.finfo(dtype).eps / 2
-    k = math.ceil((hidden + 3) / 2) + 2
-    systematic = k * u32 / (1 - k * u32) + (0.0 if dtype == torch.float32 else u32)
-    e2 = expected.double().square()
-    n_eff = (e2.sum() ** 2 / e2.square().sum()).item()
-    return systematic + 2 * u * math.sqrt(math.log(2 / FALSE_ALARM) / n_eff)
 
 
 def golden_input(dtype: torch.dtype) -> torch.Tensor:

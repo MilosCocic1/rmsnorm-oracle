@@ -26,6 +26,7 @@ import torch
 
 from rmsnorm_oracle.error_budget import error_bound
 from rmsnorm_oracle.inputs import HIDDEN, INPUTS, weight
+from rmsnorm_oracle.metrics import max_relative_error
 from rmsnorm_oracle.mutants import MUTANTS
 from rmsnorm_oracle.reference import rms_norm_reference
 
@@ -51,13 +52,6 @@ CELLS = [
     for dtype, code in zip(DTYPES, codes, strict=True)
     if code != "~"
 ]
-
-
-def max_relative_error(y: torch.Tensor, r: torch.Tensor, dtype: torch.dtype) -> float:
-    y64 = y.double()
-    if not torch.isfinite(y64).all():
-        return float("inf")
-    return ((y64 - r).abs() / r.abs().clamp_min(torch.finfo(dtype).tiny)).max().item()
 
 
 @functools.cache
