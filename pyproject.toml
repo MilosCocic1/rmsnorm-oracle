@@ -55,13 +55,14 @@ convention = "numpy"
 "tests/**" = ["D"]
 # Command-line scripts report progress on stdout.
 "scripts/**" = ["T20"]
+"benchmarks/**" = ["T20"]
 
 [tool.ruff.format]
 docstring-code-format = true
 
 [tool.mypy]
 python_version = "3.12"
-files = ["src"]
+files = ["src", "benchmarks"]
 strict = true
 warn_unreachable = true
 
