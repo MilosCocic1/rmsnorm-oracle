@@ -33,8 +33,9 @@ ttsim, Wormhole, BF16, accuracy only (no timing), from `results/ttsim/phase0.txt
 
 FP32 dest accumulation lowers the error that remains after removing the gain, but raises the
 gain error, so the total error is larger. Phases 2 and 2b below exclude math fidelity as the
-cause and locate the 16-bit dest bias in the reduction of a composed chain; the larger FP32 dest
-bias of the fused kernel is not located.
+cause and locate the 16-bit dest bias in the reduction of a composed chain. Phase 3 refutes the
+first source-based hypothesis for the larger FP32 dest bias of the fused kernel, which is still
+not located.
 
 ### ttsim phase 2
 
@@ -95,6 +96,42 @@ section: `results/ttsim/phase2b.txt`.
    same as the BF16 format alone on that input (kernel gain 0.99805); there is no bias beyond the
    format.
 
+### ttsim phase 3
+
+**3a, source reading** of tt-metal v0.72.0 (`docs/ttsim_phase3_source_notes.md`). The fused
+`ttnn.rms_norm` runs the layernorm compute kernel. The sum of squares uses `reduce_tile` with
+scaler 1.0, and 1/N is applied afterwards on the SFPU in FP32. With an FP32 dest and
+`legacy_reduction` off, the reduction takes a separate path (`enforce_fp32_accumulation`) that
+moves the running sum through SrcB in two 16-bit halves. `ttnn.mean` reduces with a matmul and
+puts 1/576 truncated to BF16 in the scaler (-0.244%). This explains the scale observation of
+phase 2b from the source.
+
+**3b, preregistered test** (plan `docs/ttsim_phase3b_plan.md`, committed before the run together
+with the exploratory model prediction `results/ttsim/h1_model.txt`; result
+`results/ttsim/phase3b.txt`, valid). H1 said that the enforce path truncates the running sum to
+BF16 after each tile. `legacy_reduction=True` turns that path off; per the source it changes
+nothing else in this kernel (`docs/ttsim_phase3b_plan.md`, "The switch").
+
+| HiFi4, FP32 dest | kernel gain - 1, seeds 0-4 |
+|---|---|
+| default (`legacy_reduction=False`) | +1.34% to +1.40% |
+| `legacy_reduction=True` | +1.23% to +1.32% |
+
+The bias stays above the 1.0% refutation threshold on 5 of 5 seeds: **H1 is refuted**. With a
+16-bit dest the switch changes no printed value on any of the six inputs, as expected from the
+source. On the large input all configurations give 0.99805, as in phase 2.
+
+Reported without a decision, from `results/ttsim/phase3b.txt`: the per-token correlation of the
+model with the FP32 default run is 0.60 to 0.85. Examined after the run, from the per-token
+lines: `legacy_reduction=True` changes only 3 to 11 of the 32 per-token gains per seed, always
+downward, by 0.15% to 0.69% (relative), and leaves the others equal to the printed five decimals.
+
+Next hypothesis, not tested: the truncation-like pattern is real but sits in what both
+`reduce_tile` paths share and the matmul reduction lacks, the move of the running sum through
+SrcB. TF32 precision there would explain only about +0.17%
+(`docs/ttsim_phase3_source_notes.md`, H1 test 1), so the effective precision would have to be
+near BF16.
+
 ## Interpretation
 
 In eager decode the SM clock stayed at 690 MHz (FP32) and 585 MHz (FP16) for all three
@@ -145,7 +182,8 @@ kernels were not counted in compiled mode.
    input, one tensor shape and BF16 only. The experiments change the kernel configuration and
    observe only its output, so they cannot show where inside the fused kernel the gain arises,
    and ttsim may not model hardware behaviour. The composed chain of phase 2b rounds every
-   intermediate to BF16 in DRAM, while the fused kernel does not.
+   intermediate to BF16 in DRAM, while the fused kernel does not. A refuted H1 (phase 3b) says
+   nothing about which other step causes the bias.
 
 ## Reproduction
 
@@ -176,19 +214,21 @@ kernels were not counted in compiled mode.
    The benchmark refuses to overwrite existing results.
 
 4. **ttsim**: `notebooks/ttsim_phase0.ipynb` (phase 0), `notebooks/ttsim_phase2.ipynb` (phase 2),
-   `notebooks/ttsim_phase2b.ipynb` (phase 2b).
+   `notebooks/ttsim_phase2b.ipynb` (phase 2b), `notebooks/ttsim_phase3b.ipynb` (phase 3b). The
+   phase 3b prediction is written on a CPU by `python scripts/predict_h1.py`.
 
 ## Repository layout
 
 ```
-src/rmsnorm_oracle/   reference, implementations, error budget, mutants, metrics, model checks
+src/rmsnorm_oracle/   reference, implementations, error budget, mutants, metrics, model checks,
+                      tile-by-tile reduction model (reduce_model.py)
 tests/                cpu, gpu and ttsim tests (pytest markers)
 benchmarks/           decode_latency.py: the preregistered T4 measurement
-scripts/              make_model_reference.py: the CPU model reference
-docs/                 preregistration.md
+scripts/              make_model_reference.py (CPU model reference), predict_h1.py (H1 model)
+docs/                 T4 preregistration, ttsim plans (phases 2, 2b, 3b), phase 3 source notes
 results/t4/           T4 test logs, latency results, reference hashes
-results/ttsim/        ttsim accuracy results
-notebooks/            ttsim notebook
+results/ttsim/        ttsim accuracy results and the H1 model prediction
+notebooks/            ttsim notebooks (phases 0, 2, 2b, 3b)
 envs/                 pinned CI environment
 ```
 
