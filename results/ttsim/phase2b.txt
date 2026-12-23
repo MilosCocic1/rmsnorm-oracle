@@ -1,0 +1,219 @@
+# Colab CPU, ttsim Wormhole, 2026-12-23 08:42 UTC
+RESULT versions: ttnn 0.72.0 | torch 2.16.0+cpu | ttsim v1.9.1 wh | sfpi 7.52.0 | rmsnorm-oracle 09c2d313f8c7532a32c2d975aded947a9a4d95ba
+RESULT seed0 BF16 format only: total | gain | without gain | kernel gain = 2.86e-03 | 0.99989 | 2.86e-03 | 1.00003
+RESULT seed0 device BF16 inputs equal torch BF16 rounding: True
+RESULT seed0 fused 16-bit: kernel gain - 1 +0.00554 | finite True
+RESULT seed0 composed sum 16-bit step sq     local median +7.01e-05 min -1.86e-04 max +4.00e-04 | cumulative median +7.01e-05 min -1.86e-04 max +4.00e-04 | contribution -0.00004
+RESULT seed0 composed sum 16-bit step sum    local median +2.87e-03 min -5.85e-03 max +1.10e-02 | cumulative median +2.88e-03 min -5.62e-03 max +1.11e-02 | contribution -0.00161
+RESULT seed0 composed sum 16-bit step scale  local median -3.22e-03 min -5.99e-03 max +8.62e-04 | cumulative median +8.76e-04 min -8.95e-03 max +9.22e-03 | contribution +0.00138
+RESULT seed0 composed sum 16-bit step eps    local median -9.92e-06 min -1.11e-05 max -8.83e-06 | cumulative median +8.67e-04 min -8.96e-03 max +9.21e-03 | contribution +0.00000
+RESULT seed0 composed sum 16-bit step rsqrt  local median -9.20e-05 min -3.58e-03 max +3.87e-03 | cumulative median -6.32e-04 min -6.92e-03 max +7.22e-03 | contribution +0.00001
+RESULT seed0 composed sum 16-bit step norm   local median -1.21e-04 min -1.74e-03 max +4.05e-04 | cumulative median -7.30e-04 min -7.04e-03 max +6.93e-03 | contribution -0.00027
+RESULT seed0 composed sum 16-bit step weight local median -5.97e-06 min -4.10e-04 max +1.97e-04 | cumulative median -9.97e-04 min -7.14e-03 max +6.85e-03 | contribution -0.00004
+RESULT seed0 composed sum 16-bit: kernel gain - 1 -0.00055 | sum of contributions -0.00056
+RESULT seed0 composed mean 16-bit step sq     local median +7.01e-05 min -1.86e-04 max +4.00e-04 | cumulative median +7.01e-05 min -1.86e-04 max +4.00e-04 | contribution -0.00004
+RESULT seed0 composed mean 16-bit step mean   local median -8.88e-03 min -2.08e-02 max +2.21e-03 | cumulative median -8.70e-03 min -2.07e-02 max +2.55e-03 | contribution +0.00404
+RESULT seed0 composed mean 16-bit step eps    local median -9.92e-06 min -1.14e-05 max -8.83e-06 | cumulative median -8.71e-03 min -2.07e-02 max +2.54e-03 | contribution +0.00001
+RESULT seed0 composed mean 16-bit step rsqrt  local median -9.11e-05 min -3.40e-03 max +3.65e-03 | cumulative median +3.91e-03 min -2.08e-03 max +1.31e-02 | contribution +0.00021
+RESULT seed0 composed mean 16-bit step norm   local median -1.22e-04 min -1.75e-03 max +4.15e-04 | cumulative median +3.49e-03 min -2.06e-03 max +1.30e-02 | contribution -0.00018
+RESULT seed0 composed mean 16-bit step weight local median -5.01e-05 min -3.29e-04 max +2.04e-04 | cumulative median +3.61e-03 min -1.93e-03 max +1.31e-02 | contribution -0.00005
+RESULT seed0 composed mean 16-bit: kernel gain - 1 +0.00401 | sum of contributions +0.00399
+RESULT seed0 fused FP32: kernel gain - 1 +0.01387 | finite True
+RESULT seed0 composed sum FP32 step sq     local median +7.01e-05 min -1.86e-04 max +4.00e-04 | cumulative median +7.01e-05 min -1.86e-04 max +4.00e-04 | contribution -0.00004
+RESULT seed0 composed sum FP32 step sum    local median -3.35e-05 min -3.25e-03 max +3.42e-03 | cumulative median -1.36e-04 min -3.29e-03 max +3.52e-03 | contribution -0.00001
+RESULT seed0 composed sum FP32 step scale  local median -2.50e-03 min -5.99e-03 max +8.62e-04 | cumulative median -2.02e-03 min -9.26e-03 max +2.88e-03 | contribution +0.00130
+RESULT seed0 composed sum FP32 step eps    local median -9.92e-06 min -1.12e-05 max -8.83e-06 | cumulative median -2.03e-03 min -9.27e-03 max +2.87e-03 | contribution +0.00000
+RESULT seed0 composed sum FP32 step rsqrt  local median -9.11e-05 min -2.89e-03 max +3.87e-03 | cumulative median +1.27e-03 min -2.92e-03 max +5.01e-03 | contribution -0.00002
+RESULT seed0 composed sum FP32 step norm   local median -1.63e-04 min -1.74e-03 max +4.05e-04 | cumulative median +1.03e-03 min -2.84e-03 max +4.86e-03 | contribution -0.00031
+RESULT seed0 composed sum FP32 step weight local median -1.51e-05 min -4.10e-04 max +2.04e-04 | cumulative median +8.08e-04 min -2.79e-03 max +4.71e-03 | contribution -0.00004
+RESULT seed0 composed sum FP32: kernel gain - 1 +0.00089 | sum of contributions +0.00089
+RESULT seed0 composed mean FP32 step sq     local median +7.01e-05 min -1.86e-04 max +4.00e-04 | cumulative median +7.01e-05 min -1.86e-04 max +4.00e-04 | contribution -0.00004
+RESULT seed0 composed mean FP32 step mean   local median -1.94e-03 min -5.62e-03 max +7.67e-04 | cumulative median -2.02e-03 min -5.67e-03 max +8.76e-04 | contribution +0.00106
+RESULT seed0 composed mean FP32 step eps    local median -9.85e-06 min -1.12e-05 max -8.83e-06 | cumulative median -2.03e-03 min -5.68e-03 max +8.67e-04 | contribution +0.00000
+RESULT seed0 composed mean FP32 step rsqrt  local median -3.05e-04 min -2.89e-03 max +3.87e-03 | cumulative median +7.06e-04 min -2.06e-03 max +4.28e-03 | contribution -0.00028
+RESULT seed0 composed mean FP32 step norm   local median -1.41e-04 min -1.74e-03 max +4.05e-04 | cumulative median +3.99e-04 min -2.28e-03 max +4.00e-03 | contribution -0.00018
+RESULT seed0 composed mean FP32 step weight local median -4.46e-05 min -4.10e-04 max +2.04e-04 | cumulative median +2.90e-04 min -2.61e-03 max +4.01e-03 | contribution -0.00005
+RESULT seed0 composed mean FP32: kernel gain - 1 +0.00050 | sum of contributions +0.00051
+RESULT seed1 BF16 format only: total | gain | without gain | kernel gain = 2.92e-03 | 1.00011 | 2.92e-03 | 0.99998
+RESULT seed1 device BF16 inputs equal torch BF16 rounding: True
+RESULT seed1 fused 16-bit: kernel gain - 1 +0.00521 | finite True
+RESULT seed1 composed sum 16-bit step sq     local median +1.05e-04 min -1.37e-04 max +2.65e-04 | cumulative median +1.05e-04 min -1.37e-04 max +2.65e-04 | contribution -0.00005
+RESULT seed1 composed sum 16-bit step sum    local median +5.56e-03 min -1.04e-02 max +1.53e-02 | cumulative median +5.61e-03 min -1.03e-02 max +1.52e-02 | contribution -0.00177
+RESULT seed1 composed sum 16-bit step scale  local median -2.84e-03 min -5.99e-03 max +8.62e-04 | cumulative median +6.07e-04 min -1.20e-02 max +1.20e-02 | contribution +0.00131
+RESULT seed1 composed sum 16-bit step eps    local median -9.92e-06 min -1.15e-05 max -8.59e-06 | cumulative median +5.97e-04 min -1.20e-02 max +1.20e-02 | contribution +0.00000
+RESULT seed1 composed sum 16-bit step rsqrt  local median -2.28e-05 min -3.40e-03 max +3.87e-03 | cumulative median -5.69e-04 min -6.15e-03 max +6.01e-03 | contribution +0.00019
+RESULT seed1 composed sum 16-bit step norm   local median -2.31e-04 min -1.80e-03 max +3.68e-04 | cumulative median -1.19e-03 min -6.30e-03 max +5.77e-03 | contribution -0.00045
+RESULT seed1 composed sum 16-bit step weight local median -6.94e-05 min -2.88e-04 max +2.18e-04 | cumulative median -9.92e-04 min -6.32e-03 max +5.68e-03 | contribution -0.00005
+RESULT seed1 composed sum 16-bit: kernel gain - 1 -0.00080 | sum of contributions -0.00081
+RESULT seed1 composed mean 16-bit step sq     local median +1.05e-04 min -1.37e-04 max +2.65e-04 | cumulative median +1.05e-04 min -1.37e-04 max +2.65e-04 | contribution -0.00005
+RESULT seed1 composed mean 16-bit step mean   local median -8.79e-03 min -2.30e-02 max +1.49e-03 | cumulative median -8.74e-03 min -2.30e-02 max +1.57e-03 | contribution +0.00458
+RESULT seed1 composed mean 16-bit step eps    local median -1.00e-05 min -1.15e-05 max -8.65e-06 | cumulative median -8.75e-03 min -2.30e-02 max +1.56e-03 | contribution +0.00000
+RESULT seed1 composed mean 16-bit step rsqrt  local median -2.04e-04 min -3.40e-03 max +3.87e-03 | cumulative median +4.00e-03 min -1.54e-03 max +1.18e-02 | contribution +0.00010
+RESULT seed1 composed mean 16-bit step norm   local median -1.23e-04 min -1.77e-03 max +3.68e-04 | cumulative median +3.51e-03 min -2.24e-03 max +1.16e-02 | contribution -0.00027
+RESULT seed1 composed mean 16-bit step weight local median -6.46e-05 min -2.67e-04 max +2.18e-04 | cumulative median +3.30e-03 min -2.40e-03 max +1.16e-02 | contribution -0.00005
+RESULT seed1 composed mean 16-bit: kernel gain - 1 +0.00438 | sum of contributions +0.00433
+RESULT seed1 fused FP32: kernel gain - 1 +0.01369 | finite True
+RESULT seed1 composed sum FP32 step sq     local median +1.05e-04 min -1.37e-04 max +2.65e-04 | cumulative median +1.05e-04 min -1.37e-04 max +2.65e-04 | contribution -0.00005
+RESULT seed1 composed sum FP32 step sum    local median +1.39e-04 min -3.40e-03 max +3.32e-03 | cumulative median +2.40e-04 min -3.31e-03 max +3.44e-03 | contribution +0.00002
+RESULT seed1 composed sum FP32 step scale  local median -3.16e-03 min -5.99e-03 max +8.62e-04 | cumulative median -3.45e-03 min -5.15e-03 max +1.10e-03 | contribution +0.00135
+RESULT seed1 composed sum FP32 step eps    local median -9.92e-06 min -1.15e-05 max -8.59e-06 | cumulative median -3.46e-03 min -5.16e-03 max +1.09e-03 | contribution +0.00000
+RESULT seed1 composed sum FP32 step rsqrt  local median -2.28e-05 min -3.40e-03 max +3.87e-03 | cumulative median +1.56e-03 min -1.54e-03 max +6.01e-03 | contribution +0.00036
+RESULT seed1 composed sum FP32 step norm   local median -2.08e-04 min -1.80e-03 max +3.68e-04 | cumulative median +1.43e-03 min -2.24e-03 max +5.77e-03 | contribution -0.00037
+RESULT seed1 composed sum FP32 step weight local median -6.34e-05 min -2.15e-04 max +2.97e-04 | cumulative median +1.29e-03 min -2.40e-03 max +5.68e-03 | contribution -0.00004
+RESULT seed1 composed sum FP32: kernel gain - 1 +0.00127 | sum of contributions +0.00128
+RESULT seed1 composed mean FP32 step sq     local median +1.05e-04 min -1.37e-04 max +2.65e-04 | cumulative median +1.05e-04 min -1.37e-04 max +2.65e-04 | contribution -0.00005
+RESULT seed1 composed mean FP32 step mean   local median -2.46e-03 min -4.93e-03 max +1.00e-03 | cumulative median -2.39e-03 min -4.77e-03 max +1.10e-03 | contribution +0.00112
+RESULT seed1 composed mean FP32 step eps    local median -9.92e-06 min -1.15e-05 max -8.59e-06 | cumulative median -2.39e-03 min -4.78e-03 max +1.09e-03 | contribution +0.00000
+RESULT seed1 composed mean FP32 step rsqrt  local median -2.28e-05 min -3.40e-03 max +3.87e-03 | cumulative median +1.56e-03 min -1.73e-03 max +5.98e-03 | contribution +0.00038
+RESULT seed1 composed mean FP32 step norm   local median -2.08e-04 min -1.80e-03 max +3.68e-04 | cumulative median +1.20e-03 min -2.24e-03 max +5.59e-03 | contribution -0.00037
+RESULT seed1 composed mean FP32 step weight local median -6.34e-05 min -2.15e-04 max +2.97e-04 | cumulative median +9.93e-04 min -2.40e-03 max +5.51e-03 | contribution -0.00004
+RESULT seed1 composed mean FP32: kernel gain - 1 +0.00103 | sum of contributions +0.00105
+RESULT seed2 BF16 format only: total | gain | without gain | kernel gain = 2.91e-03 | 0.99987 | 2.91e-03 | 0.99998
+RESULT seed2 device BF16 inputs equal torch BF16 rounding: True
+RESULT seed2 fused 16-bit: kernel gain - 1 +0.00678 | finite True
+RESULT seed2 composed sum 16-bit step sq     local median +1.40e-04 min +9.56e-06 max +3.74e-04 | cumulative median +1.40e-04 min +9.56e-06 max +3.74e-04 | contribution -0.00008
+RESULT seed2 composed sum 16-bit step sum    local median +3.53e-03 min -6.03e-03 max +1.31e-02 | cumulative median +3.67e-03 min -5.92e-03 max +1.34e-02 | contribution -0.00167
+RESULT seed2 composed sum 16-bit step scale  local median -1.76e-03 min -4.81e-03 max +8.62e-04 | cumulative median +2.02e-03 min -9.81e-03 max +1.28e-02 | contribution +0.00091
+RESULT seed2 composed sum 16-bit step eps    local median -9.92e-06 min -1.12e-05 max -9.01e-06 | cumulative median +2.01e-03 min -9.82e-03 max +1.28e-02 | contribution +0.00000
+RESULT seed2 composed sum 16-bit step rsqrt  local median -2.04e-04 min -3.58e-03 max +3.65e-03 | cumulative median -1.59e-03 min -8.34e-03 max +7.50e-03 | contribution -0.00033
+RESULT seed2 composed sum 16-bit step norm   local median -2.53e-04 min -1.83e-03 max +1.64e-04 | cumulative median -1.94e-03 min -8.41e-03 max +7.25e-03 | contribution -0.00049
+RESULT seed2 composed sum 16-bit step weight local median -5.80e-05 min -2.37e-04 max +2.37e-04 | cumulative median -1.97e-03 min -8.51e-03 max +7.18e-03 | contribution -0.00005
+RESULT seed2 composed sum 16-bit: kernel gain - 1 -0.00166 | sum of contributions -0.00169
+RESULT seed2 composed mean 16-bit step sq     local median +1.40e-04 min +9.56e-06 max +3.74e-04 | cumulative median +1.40e-04 min +9.56e-06 max +3.74e-04 | contribution -0.00008
+RESULT seed2 composed mean 16-bit step mean   local median -9.95e-03 min -2.04e-02 max -8.13e-04 | cumulative median -9.65e-03 min -2.01e-02 max -6.86e-04 | contribution +0.00506
+RESULT seed2 composed mean 16-bit step eps    local median -1.01e-05 min -1.12e-05 max -9.21e-06 | cumulative median -9.66e-03 min -2.01e-02 max -6.97e-04 | contribution +0.00001
+RESULT seed2 composed mean 16-bit step rsqrt  local median -2.28e-05 min -3.58e-03 max +3.87e-03 | cumulative median +5.35e-03 min -9.32e-04 max +1.34e-02 | contribution +0.00017
+RESULT seed2 composed mean 16-bit step norm   local median -1.81e-04 min -1.65e-03 max +2.68e-04 | cumulative median +4.78e-03 min -1.14e-03 max +1.32e-02 | contribution -0.00024
+RESULT seed2 composed mean 16-bit step weight local median -7.06e-05 min -2.32e-04 max +2.60e-04 | cumulative median +4.76e-03 min -1.02e-03 max +1.33e-02 | contribution -0.00003
+RESULT seed2 composed mean 16-bit: kernel gain - 1 +0.00493 | sum of contributions +0.00488
+RESULT seed2 fused FP32: kernel gain - 1 +0.01400 | finite True
+RESULT seed2 composed sum FP32 step sq     local median +1.40e-04 min +9.56e-06 max +3.74e-04 | cumulative median +1.40e-04 min +9.56e-06 max +3.74e-04 | contribution -0.00008
+RESULT seed2 composed sum FP32 step sum    local median -2.56e-04 min -3.07e-03 max +3.53e-03 | cumulative median -3.39e-05 min -2.98e-03 max +3.67e-03 | contribution +0.00009
+RESULT seed2 composed sum FP32 step scale  local median -2.28e-03 min -5.99e-03 max +8.62e-04 | cumulative median -2.47e-03 min -6.86e-03 max +3.89e-03 | contribution +0.00106
+RESULT seed2 composed sum FP32 step eps    local median -1.00e-05 min -1.13e-05 max -9.08e-06 | cumulative median -2.48e-03 min -6.87e-03 max +3.88e-03 | contribution +0.00001
+RESULT seed2 composed sum FP32 step rsqrt  local median -2.28e-05 min -2.89e-03 max +3.87e-03 | cumulative median +5.84e-04 min -3.74e-03 max +6.17e-03 | contribution +0.00008
+RESULT seed2 composed sum FP32 step norm   local median -2.31e-04 min -1.83e-03 max +3.20e-04 | cumulative median +1.90e-04 min -3.92e-03 max +5.90e-03 | contribution -0.00037
+RESULT seed2 composed sum FP32 step weight local median -8.57e-05 min -1.84e-04 max +2.60e-04 | cumulative median +2.94e-05 min -3.89e-03 max +5.85e-03 | contribution -0.00006
+RESULT seed2 composed sum FP32: kernel gain - 1 +0.00074 | sum of contributions +0.00075
+RESULT seed2 composed mean FP32 step sq     local median +1.40e-04 min +9.56e-06 max +3.74e-04 | cumulative median +1.40e-04 min +9.56e-06 max +3.74e-04 | contribution -0.00008
+RESULT seed2 composed mean FP32 step mean   local median -2.78e-03 min -6.03e-03 max +1.12e-03 | cumulative median -2.47e-03 min -5.92e-03 max +1.38e-03 | contribution +0.00121
+RESULT seed2 composed mean FP32 step eps    local median -1.00e-05 min -1.12e-05 max -9.08e-06 | cumulative median -2.48e-03 min -5.93e-03 max +1.37e-03 | contribution +0.00001
+RESULT seed2 composed mean FP32 step rsqrt  local median -9.11e-05 min -2.39e-03 max +3.87e-03 | cumulative median +7.20e-04 min -1.71e-03 max +5.68e-03 | contribution +0.00015
+RESULT seed2 composed mean FP32 step norm   local median -1.79e-04 min -1.83e-03 max +3.20e-04 | cumulative median +5.42e-04 min -1.94e-03 max +5.40e-03 | contribution -0.00023
+RESULT seed2 composed mean FP32 step weight local median -5.15e-05 min -1.84e-04 max +2.60e-04 | cumulative median +7.01e-04 min -1.91e-03 max +5.32e-03 | contribution -0.00004
+RESULT seed2 composed mean FP32: kernel gain - 1 +0.00101 | sum of contributions +0.00101
+RESULT seed3 BF16 format only: total | gain | without gain | kernel gain = 2.97e-03 | 1.00005 | 2.97e-03 | 1.00000
+RESULT seed3 device BF16 inputs equal torch BF16 rounding: True
+RESULT seed3 fused 16-bit: kernel gain - 1 +0.00619 | finite True
+RESULT seed3 composed sum 16-bit step sq     local median +7.39e-05 min -1.44e-04 max +3.31e-04 | cumulative median +7.39e-05 min -1.44e-04 max +3.31e-04 | contribution -0.00005
+RESULT seed3 composed sum 16-bit step sum    local median +3.02e-03 min -9.84e-03 max +1.24e-02 | cumulative median +3.32e-03 min -9.75e-03 max +1.25e-02 | contribution -0.00145
+RESULT seed3 composed sum 16-bit step scale  local median -1.88e-03 min -5.99e-03 max +8.62e-04 | cumulative median +1.07e-04 min -1.14e-02 max +1.21e-02 | contribution +0.00114
+RESULT seed3 composed sum 16-bit step eps    local median -1.00e-05 min -1.20e-05 max -8.83e-06 | cumulative median +9.67e-05 min -1.14e-02 max +1.20e-02 | contribution +0.00000
+RESULT seed3 composed sum 16-bit step rsqrt  local median -9.20e-05 min -2.89e-03 max +3.87e-03 | cumulative median -6.13e-04 min -7.77e-03 max +7.71e-03 | contribution +0.00010
+RESULT seed3 composed sum 16-bit step norm   local median -2.13e-04 min -1.77e-03 max +3.41e-04 | cumulative median -8.02e-04 min -7.77e-03 max +7.38e-03 | contribution -0.00023
+RESULT seed3 composed sum 16-bit step weight local median -8.81e-05 min -4.43e-04 max +1.13e-04 | cumulative median -9.78e-04 min -7.88e-03 max +7.58e-03 | contribution -0.00009
+RESULT seed3 composed sum 16-bit: kernel gain - 1 -0.00054 | sum of contributions -0.00058
+RESULT seed3 composed mean 16-bit step sq     local median +7.39e-05 min -1.44e-04 max +3.31e-04 | cumulative median +7.39e-05 min -1.44e-04 max +3.31e-04 | contribution -0.00005
+RESULT seed3 composed mean 16-bit step mean   local median -8.24e-03 min -2.25e-02 max +2.75e-03 | cumulative median -8.03e-03 min -2.25e-02 max +2.60e-03 | contribution +0.00430
+RESULT seed3 composed mean 16-bit step eps    local median -1.02e-05 min -1.21e-05 max -8.95e-06 | cumulative median -8.04e-03 min -2.26e-02 max +2.59e-03 | contribution +0.00001
+RESULT seed3 composed mean 16-bit step rsqrt  local median -9.20e-05 min -3.58e-03 max +3.65e-03 | cumulative median +4.33e-03 min -3.10e-03 max +1.14e-02 | contribution +0.00003
+RESULT seed3 composed mean 16-bit step norm   local median -1.82e-04 min -1.83e-03 max +3.41e-04 | cumulative median +4.31e-03 min -3.04e-03 max +1.06e-02 | contribution -0.00022
+RESULT seed3 composed mean 16-bit step weight local median -3.12e-05 min -2.42e-04 max +3.13e-04 | cumulative median +4.28e-03 min -3.03e-03 max +1.04e-02 | contribution -0.00002
+RESULT seed3 composed mean 16-bit: kernel gain - 1 +0.00410 | sum of contributions +0.00405
+RESULT seed3 fused FP32: kernel gain - 1 +0.01353 | finite True
+RESULT seed3 composed sum FP32 step sq     local median +7.39e-05 min -1.44e-04 max +3.31e-04 | cumulative median +7.39e-05 min -1.44e-04 max +3.31e-04 | contribution -0.00005
+RESULT seed3 composed sum FP32 step sum    local median -9.09e-04 min -3.49e-03 max +3.33e-03 | cumulative median -6.59e-04 min -3.44e-03 max +3.44e-03 | contribution +0.00021
+RESULT seed3 composed sum FP32 step scale  local median -1.76e-03 min -5.65e-03 max +8.62e-04 | cumulative median -2.57e-03 min -7.39e-03 max +3.37e-03 | contribution +0.00111
+RESULT seed3 composed sum FP32 step eps    local median -1.00e-05 min -1.21e-05 max -8.89e-06 | cumulative median -2.58e-03 min -7.40e-03 max +3.36e-03 | contribution +0.00000
+RESULT seed3 composed sum FP32 step rsqrt  local median -2.18e-04 min -3.58e-03 max +3.87e-03 | cumulative median +4.57e-04 min -3.11e-03 max +5.85e-03 | contribution -0.00047
+RESULT seed3 composed sum FP32 step norm   local median -1.82e-04 min -1.77e-03 max +3.41e-04 | cumulative median +1.65e-04 min -3.04e-03 max +5.67e-03 | contribution -0.00017
+RESULT seed3 composed sum FP32 step weight local median -7.15e-05 min -4.43e-04 max +3.13e-04 | cumulative median +2.13e-04 min -3.30e-03 max +5.99e-03 | contribution -0.00006
+RESULT seed3 composed sum FP32: kernel gain - 1 +0.00060 | sum of contributions +0.00057
+RESULT seed3 composed mean FP32 step sq     local median +7.39e-05 min -1.44e-04 max +3.31e-04 | cumulative median +7.39e-05 min -1.44e-04 max +3.31e-04 | contribution -0.00005
+RESULT seed3 composed mean FP32 step mean   local median -2.44e-03 min -5.71e-03 max +1.03e-03 | cumulative median -2.50e-03 min -5.46e-03 max +1.19e-03 | contribution +0.00113
+RESULT seed3 composed mean FP32 step eps    local median -1.00e-05 min -1.21e-05 max -8.89e-06 | cumulative median -2.51e-03 min -5.47e-03 max +1.19e-03 | contribution +0.00000
+RESULT seed3 composed mean FP32 step rsqrt  local median -3.62e-04 min -2.89e-03 max +3.87e-03 | cumulative median +4.57e-04 min -1.94e-03 max +5.79e-03 | contribution -0.00028
+RESULT seed3 composed mean FP32 step norm   local median -1.88e-04 min -1.77e-03 max +3.11e-04 | cumulative median +1.65e-04 min -2.33e-03 max +5.52e-03 | contribution -0.00019
+RESULT seed3 composed mean FP32 step weight local median -8.13e-05 min -4.43e-04 max +2.70e-04 | cumulative median +2.13e-04 min -2.28e-03 max +5.49e-03 | contribution -0.00007
+RESULT seed3 composed mean FP32: kernel gain - 1 +0.00057 | sum of contributions +0.00054
+RESULT seed4 BF16 format only: total | gain | without gain | kernel gain = 2.89e-03 | 0.99998 | 2.89e-03 | 0.99997
+RESULT seed4 device BF16 inputs equal torch BF16 rounding: True
+RESULT seed4 fused 16-bit: kernel gain - 1 +0.00373 | finite True
+RESULT seed4 composed sum 16-bit step sq     local median +1.10e-04 min -7.73e-05 max +3.53e-04 | cumulative median +1.10e-04 min -7.73e-05 max +3.53e-04 | contribution -0.00006
+RESULT seed4 composed sum 16-bit step sum    local median +5.65e-03 min -5.15e-03 max +1.86e-02 | cumulative median +5.82e-03 min -5.04e-03 max +1.86e-02 | contribution -0.00290
+RESULT seed4 composed sum 16-bit step scale  local median -3.16e-03 min -5.99e-03 max -7.76e-04 | cumulative median +1.89e-03 min -8.72e-03 max +1.26e-02 | contribution +0.00146
+RESULT seed4 composed sum 16-bit step eps    local median -1.00e-05 min -1.14e-05 max -8.95e-06 | cumulative median +1.88e-03 min -8.73e-03 max +1.26e-02 | contribution +0.00001
+RESULT seed4 composed sum 16-bit step rsqrt  local median -8.11e-04 min -3.58e-03 max +3.87e-03 | cumulative median -2.89e-03 min -6.58e-03 max +4.26e-03 | contribution -0.00047
+RESULT seed4 composed sum 16-bit step norm   local median -1.57e-04 min -1.79e-03 max +2.72e-04 | cumulative median -2.89e-03 min -7.90e-03 max +4.01e-03 | contribution -0.00022
+RESULT seed4 composed sum 16-bit step weight local median -2.25e-06 min -2.40e-04 max +2.20e-04 | cumulative median -2.75e-03 min -7.92e-03 max +3.94e-03 | contribution +0.00001
+RESULT seed4 composed sum 16-bit: kernel gain - 1 -0.00214 | sum of contributions -0.00217
+RESULT seed4 composed mean 16-bit step sq     local median +1.10e-04 min -7.73e-05 max +3.53e-04 | cumulative median +1.10e-04 min -7.73e-05 max +3.53e-04 | contribution -0.00006
+RESULT seed4 composed mean 16-bit step mean   local median -1.13e-02 min -2.16e-02 max +1.42e-03 | cumulative median -1.12e-02 min -2.15e-02 max +1.56e-03 | contribution +0.00509
+RESULT seed4 composed mean 16-bit step eps    local median -1.02e-05 min -1.15e-05 max -9.14e-06 | cumulative median -1.12e-02 min -2.15e-02 max +1.55e-03 | contribution +0.00001
+RESULT seed4 composed mean 16-bit step rsqrt  local median -3.62e-04 min -3.58e-03 max +3.87e-03 | cumulative median +4.02e-03 min -3.20e-03 max +1.20e-02 | contribution -0.00042
+RESULT seed4 composed mean 16-bit step norm   local median -1.34e-04 min -1.79e-03 max +3.85e-04 | cumulative median +3.89e-03 min -3.27e-03 max +1.18e-02 | contribution -0.00018
+RESULT seed4 composed mean 16-bit step weight local median -1.86e-05 min -3.21e-04 max +3.04e-04 | cumulative median +4.10e-03 min -3.26e-03 max +1.15e-02 | contribution -0.00002
+RESULT seed4 composed mean 16-bit: kernel gain - 1 +0.00447 | sum of contributions +0.00442
+RESULT seed4 fused FP32: kernel gain - 1 +0.01344 | finite True
+RESULT seed4 composed sum FP32 step sq     local median +1.10e-04 min -7.73e-05 max +3.53e-04 | cumulative median +1.10e-04 min -7.73e-05 max +3.53e-04 | contribution -0.00006
+RESULT seed4 composed sum FP32 step sum    local median +4.11e-04 min -3.60e-03 max +3.44e-03 | cumulative median +5.46e-04 min -3.26e-03 max +3.54e-03 | contribution -0.00022
+RESULT seed4 composed sum FP32 step scale  local median -3.22e-03 min -5.99e-03 max -4.50e-04 | cumulative median -2.37e-03 min -7.60e-03 max +2.61e-03 | contribution +0.00137
+RESULT seed4 composed sum FP32 step eps    local median -1.01e-05 min -1.14e-05 max -9.01e-06 | cumulative median -2.38e-03 min -7.61e-03 max +2.60e-03 | contribution +0.00001
+RESULT seed4 composed sum FP32 step rsqrt  local median -2.28e-05 min -3.58e-03 max +3.87e-03 | cumulative median +1.59e-03 min -3.20e-03 max +5.46e-03 | contribution +0.00051
+RESULT seed4 composed sum FP32 step norm   local median -2.03e-04 min -1.79e-03 max +3.85e-04 | cumulative median +1.62e-03 min -3.36e-03 max +5.22e-03 | contribution -0.00025
+RESULT seed4 composed sum FP32 step weight local median -2.58e-05 min -2.40e-04 max +1.29e-04 | cumulative median +1.48e-03 min -3.26e-03 max +5.29e-03 | contribution -0.00003
+RESULT seed4 composed sum FP32: kernel gain - 1 +0.00134 | sum of contributions +0.00133
+RESULT seed4 composed mean FP32 step sq     local median +1.10e-04 min -7.73e-05 max +3.53e-04 | cumulative median +1.10e-04 min -7.73e-05 max +3.53e-04 | contribution -0.00006
+RESULT seed4 composed mean FP32 step mean   local median -2.62e-03 min -5.85e-03 max +1.37e-03 | cumulative median -2.37e-03 min -5.73e-03 max +1.44e-03 | contribution +0.00110
+RESULT seed4 composed mean FP32 step eps    local median -1.01e-05 min -1.14e-05 max -9.01e-06 | cumulative median -2.38e-03 min -5.74e-03 max +1.43e-03 | contribution +0.00001
+RESULT seed4 composed mean FP32 step rsqrt  local median -9.11e-05 min -3.58e-03 max +3.87e-03 | cumulative median +1.54e-03 min -3.20e-03 max +5.46e-03 | contribution +0.00045
+RESULT seed4 composed mean FP32 step norm   local median -1.57e-04 min -4.70e-04 max +4.32e-04 | cumulative median +1.54e-03 min -3.36e-03 max +5.22e-03 | contribution -0.00013
+RESULT seed4 composed mean FP32 step weight local median -3.74e-05 min -2.35e-04 max +1.29e-04 | cumulative median +1.38e-03 min -3.26e-03 max +5.29e-03 | contribution -0.00003
+RESULT seed4 composed mean FP32: kernel gain - 1 +0.00134 | sum of contributions +0.00133
+RESULT large BF16 format only: total | gain | without gain | kernel gain = 3.00e-03 | 0.99700 | 7.52e-06 | 0.99805
+RESULT large device BF16 inputs equal torch BF16 rounding: True
+RESULT large fused 16-bit: kernel gain - 1 -0.00195 | finite True
+RESULT large composed sum 16-bit step sq     local median -2.77e-03 min -2.77e-03 max -2.77e-03 | cumulative median -2.77e-03 min -2.77e-03 max -2.77e-03 | contribution +0.00139
+RESULT large composed sum 16-bit step sum    local median -1.53e-06 min -1.78e-06 max -1.33e-06 | cumulative median -2.77e-03 min -2.77e-03 max -2.77e-03 | contribution +0.00000
+RESULT large composed sum 16-bit step scale  local median +0.00e+00 min +0.00e+00 max +0.00e+00 | cumulative median -2.77e-03 min -2.77e-03 max -2.77e-03 | contribution +0.00000
+RESULT large composed sum 16-bit step eps    local median -1.53e-11 min -1.53e-11 max -1.53e-11 | cumulative median -2.77e-03 min -2.77e-03 max -2.77e-03 | contribution +0.00000
+RESULT large composed sum 16-bit step rsqrt  local median +5.64e-04 min +5.64e-04 max +5.64e-04 | cumulative median +1.95e-03 min +1.95e-03 max +1.95e-03 | contribution +0.00056
+RESULT large composed sum 16-bit step norm   local median -1.95e-03 min -1.95e-03 max -1.95e-03 | cumulative median +7.63e-07 min +6.65e-07 max +8.90e-07 | contribution -0.00195
+RESULT large composed sum 16-bit step weight local median -1.95e-03 min -1.95e-03 max -1.95e-03 | cumulative median -1.95e-03 min -1.95e-03 max -1.95e-03 | contribution -0.00195
+RESULT large composed sum 16-bit: kernel gain - 1 -0.00195 | sum of contributions -0.00195
+RESULT large composed mean 16-bit step sq     local median -2.77e-03 min -2.77e-03 max -2.77e-03 | cumulative median -2.77e-03 min -2.77e-03 max -2.77e-03 | contribution +0.00139
+RESULT large composed mean 16-bit step mean   local median -1.53e-06 min -1.78e-06 max -1.33e-06 | cumulative median -2.77e-03 min -2.77e-03 max -2.77e-03 | contribution +0.00000
+RESULT large composed mean 16-bit step eps    local median -1.53e-11 min -1.53e-11 max -1.53e-11 | cumulative median -2.77e-03 min -2.77e-03 max -2.77e-03 | contribution +0.00000
+RESULT large composed mean 16-bit step rsqrt  local median +5.64e-04 min +5.64e-04 max +5.64e-04 | cumulative median +1.95e-03 min +1.95e-03 max +1.95e-03 | contribution +0.00056
+RESULT large composed mean 16-bit step norm   local median -1.95e-03 min -1.95e-03 max -1.95e-03 | cumulative median +7.63e-07 min +6.65e-07 max +8.90e-07 | contribution -0.00195
+RESULT large composed mean 16-bit step weight local median -1.95e-03 min -1.95e-03 max -1.95e-03 | cumulative median -1.95e-03 min -1.95e-03 max -1.95e-03 | contribution -0.00195
+RESULT large composed mean 16-bit: kernel gain - 1 -0.00195 | sum of contributions -0.00195
+RESULT large fused FP32: kernel gain - 1 -0.00195 | finite True
+RESULT large composed sum FP32 step sq     local median -2.77e-03 min -2.77e-03 max -2.77e-03 | cumulative median -2.77e-03 min -2.77e-03 max -2.77e-03 | contribution +0.00139
+RESULT large composed sum FP32 step sum    local median -1.53e-06 min -1.78e-06 max -1.33e-06 | cumulative median -2.77e-03 min -2.77e-03 max -2.77e-03 | contribution +0.00000
+RESULT large composed sum FP32 step scale  local median +0.00e+00 min +0.00e+00 max +0.00e+00 | cumulative median -2.77e-03 min -2.77e-03 max -2.77e-03 | contribution +0.00000
+RESULT large composed sum FP32 step eps    local median -1.53e-11 min -1.53e-11 max -1.53e-11 | cumulative median -2.77e-03 min -2.77e-03 max -2.77e-03 | contribution +0.00000
+RESULT large composed sum FP32 step rsqrt  local median +5.64e-04 min +5.64e-04 max +5.64e-04 | cumulative median +1.95e-03 min +1.95e-03 max +1.95e-03 | contribution +0.00056
+RESULT large composed sum FP32 step norm   local median -1.95e-03 min -1.95e-03 max -1.95e-03 | cumulative median +7.63e-07 min +6.65e-07 max +8.90e-07 | contribution -0.00195
+RESULT large composed sum FP32 step weight local median -1.95e-03 min -1.95e-03 max -1.95e-03 | cumulative median -1.95e-03 min -1.95e-03 max -1.95e-03 | contribution -0.00195
+RESULT large composed sum FP32: kernel gain - 1 -0.00195 | sum of contributions -0.00195
+RESULT large composed mean FP32 step sq     local median -2.77e-03 min -2.77e-03 max -2.77e-03 | cumulative median -2.77e-03 min -2.77e-03 max -2.77e-03 | contribution +0.00139
+RESULT large composed mean FP32 step mean   local median -1.53e-06 min -1.78e-06 max -1.33e-06 | cumulative median -2.77e-03 min -2.77e-03 max -2.77e-03 | contribution +0.00000
+RESULT large composed mean FP32 step eps    local median -1.53e-11 min -1.53e-11 max -1.53e-11 | cumulative median -2.77e-03 min -2.77e-03 max -2.77e-03 | contribution +0.00000
+RESULT large composed mean FP32 step rsqrt  local median +5.64e-04 min +5.64e-04 max +5.64e-04 | cumulative median +1.95e-03 min +1.95e-03 max +1.95e-03 | contribution +0.00056
+RESULT large composed mean FP32 step norm   local median -1.95e-03 min -1.95e-03 max -1.95e-03 | cumulative median +7.63e-07 min +6.65e-07 max +8.90e-07 | contribution -0.00195
+RESULT large composed mean FP32 step weight local median -1.95e-03 min -1.95e-03 max -1.95e-03 | cumulative median -1.95e-03 min -1.95e-03 max -1.95e-03 | contribution -0.00195
+RESULT large composed mean FP32: kernel gain - 1 -0.00195 | sum of contributions -0.00195
+RESULT Q1 sum 16-bit: not reproduced (composed vs fused kernel gain - 1 on seeds 0-4)
+RESULT Q2 sum 16-bit: not decidable: |g - 1| below 0.002 on some seed, no bias to locate
+RESULT Q3 sum 16-bit: large composed kernel gain - 1 -0.00195, fused -0.00195 (reported, not decided)
+RESULT Q1 mean 16-bit: reproduced (composed vs fused kernel gain - 1 on seeds 0-4)
+RESULT Q2 mean 16-bit: located in mean
+RESULT Q3 mean 16-bit: large composed kernel gain - 1 -0.00195, fused -0.00195 (reported, not decided)
+RESULT Q1 sum FP32: not reproduced (composed vs fused kernel gain - 1 on seeds 0-4)
+RESULT Q2 sum FP32: not decidable: |g - 1| below 0.002 on some seed, no bias to locate
+RESULT Q3 sum FP32: large composed kernel gain - 1 -0.00195, fused -0.00195 (reported, not decided)
+RESULT Q1 mean FP32: not reproduced (composed vs fused kernel gain - 1 on seeds 0-4)
+RESULT Q2 mean FP32: not decidable: |g - 1| below 0.002 on some seed, no bias to locate
+RESULT Q3 mean FP32: large composed kernel gain - 1 -0.00195, fused -0.00195 (reported, not decided)
+RESULT phase 2b: all operations executed
