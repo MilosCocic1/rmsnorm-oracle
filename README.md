@@ -32,7 +32,31 @@ ttsim, Wormhole, BF16, accuracy only (no timing), from `results/ttsim/phase0.txt
 | `rms_norm`, HiFi4, FP32 dest | 1.42e-02 | 1.01374 | 3.63e-03 |
 
 FP32 dest accumulation lowers the error that remains after removing the gain, but raises the
-gain error, so the total error is larger. This is not yet explained.
+gain error, so the total error is larger. Phase 2 below shows that math fidelity is not the
+cause; the cause is still not explained.
+
+### ttsim phase 2
+
+Plan committed before the run: `docs/ttsim_phase2_plan.md`; result: `results/ttsim/phase2.txt`
+(valid; seed 0 reproduces the phase 0 values). The kernel gain is measured against an FP64
+reference on the BF16-rounded inputs, so input rounding is not part of it.
+
+H5 ("with an FP32 dest, HiFi4 has a larger gain error than HiFi3") is **confirmed** by the
+plan's rule, in 5 of 5 seeds. The difference is 0.010 to 0.015 percentage points against a gain
+error of about 1.4%, so math fidelity is not the cause: HiFi3 with an FP32 dest has nearly the
+same gain error. The rule had no threshold on the size of the difference; that is a weakness of
+the plan.
+
+| Configuration | kernel gain - 1, seeds 0-4 |
+|---|---|
+| 16-bit dest, HiFi3 and HiFi4 (identical metrics and per-token gains) | +0.37% to +0.68% |
+| HiFi3, FP32 dest | +1.33% to +1.39% |
+| HiFi4, FP32 dest | +1.34% to +1.40% |
+
+With an FP32 dest every per-token gain is above 1.008 (32 tokens x 5 seeds, both fidelities).
+Observed outside the plan: on the large-activation input all four configurations give the
+kernel gain of the BF16 format alone (0.99805), so the bias depends on the input. This is a
+hypothesis, not an explanation. All numbers in this section: `results/ttsim/phase2.txt`.
 
 ## Interpretation
 
@@ -79,8 +103,11 @@ kernels were not counted in compiled mode.
    inductor work (`results/t4/latency.json`, `"compile_seconds"`).
 5. One GPU type, one model (SmolLM2-135M), batch 1, one session. Absolute times differ between
    Colab sessions; only ratios within the session are meaningful.
-6. ttsim gives accuracy only, no timing (ttnn 0.72.0, ttsim v1.9.1); one seed, and one gain
-   fitted over all 32 tokens.
+6. ttsim gives accuracy only, no timing (ttnn 0.72.0, ttsim v1.9.1). Phase 0 used one seed and
+   one gain over all 32 tokens; phase 2 used five seeds, per-token gains and one structured
+   input, one tensor shape and BF16 only. The experiments change the kernel configuration and
+   observe only its output, so they cannot show where inside the fused kernel the gain arises,
+   and ttsim may not model hardware behaviour.
 
 ## Reproduction
 
@@ -110,7 +137,7 @@ kernels were not counted in compiled mode.
 
    The benchmark refuses to overwrite existing results.
 
-4. **ttsim**: `notebooks/ttsim_phase0.ipynb`.
+4. **ttsim**: `notebooks/ttsim_phase0.ipynb` (phase 0), `notebooks/ttsim_phase2.ipynb` (phase 2).
 
 ## Repository layout
 
