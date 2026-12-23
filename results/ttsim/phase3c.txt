@@ -1,0 +1,108 @@
+# Colab CPU, ttsim Wormhole, 2026-12-23 10:57 UTC
+RESULT versions: ttnn 0.72.0 | torch 2.16.0+cpu | ttsim v1.9.1 wh | sfpi 7.52.0 | rmsnorm-oracle 2d519daecb79a689bd239dcf1a7857d804fd9e94
+RESULT V0 seed0: input equal to torch rounding True
+RESULT V0 seed0: squares bit-exact True (0 of 18432 differ) | finite True
+RESULT V0 seed1: input equal to torch rounding True
+RESULT V0 seed1: squares bit-exact True (0 of 18432 differ) | finite True
+RESULT V0 seed2: input equal to torch rounding True
+RESULT V0 seed2: squares bit-exact True (0 of 18432 differ) | finite True
+RESULT V0 seed3: input equal to torch rounding True
+RESULT V0 seed3: squares bit-exact True (0 of 18432 differ) | finite True
+RESULT V0 seed4: input equal to torch rounding True
+RESULT V0 seed4: squares bit-exact True (0 of 18432 differ) | finite True
+RESULT V0 large: input equal to torch rounding True
+RESULT V0 large: squares bit-exact True (0 of 18432 differ) | finite True
+RESULT V0: process finished
+RESULT V1 seed0: input equal to torch rounding True
+RESULT V1 seed0: implied gain - 1 mean +0.01342 median +0.01297 min +0.00858 max +0.02078 | finite True
+RESULT implied token gains V1 seed0: 1.01094 1.01656 1.01485 1.01372 1.01075 1.01198 1.01190 1.01480 1.01484 1.01418 1.01101 1.02078 1.01297 1.01063 1.01583 1.01673 1.01188 1.01136 1.00858 1.01180 1.01097 1.01759 1.01388 1.01581 1.01498 1.01675 1.01182 1.01305 1.01053 1.01437 1.01181 1.01189
+RESULT V1 seed1: input equal to torch rounding True
+RESULT V1 seed1: implied gain - 1 mean +0.01369 median +0.01354 min +0.00818 max +0.01776 | finite True
+RESULT implied token gains V1 seed1: 1.01758 1.01776 1.01696 1.01190 1.01096 1.01358 1.01406 1.01036 1.01284 1.01604 1.01597 1.01220 1.01456 1.01043 1.01354 1.01543 1.01763 1.01241 1.01088 1.01146 1.01476 1.01571 1.01531 1.01335 1.01393 1.00818 1.01321 1.01192 1.01453 1.01187 1.01283 1.01609
+RESULT V1 seed2: input equal to torch rounding True
+RESULT V1 seed2: implied gain - 1 mean +0.01402 median +0.01359 min +0.00999 max +0.01850 | finite True
+RESULT implied token gains V1 seed2: 1.01113 1.01298 1.01584 1.01416 1.01143 1.01690 1.01324 1.01124 1.01744 1.01598 1.01169 1.01150 1.01850 1.01513 1.01200 1.01715 1.01331 1.01022 1.01333 1.01587 1.01477 1.01779 1.01747 1.01318 1.01432 1.01448 1.00999 1.01542 1.01458 1.01170 1.01222 1.01359
+RESULT V1 seed3: input equal to torch rounding True
+RESULT V1 seed3: implied gain - 1 mean +0.01409 median +0.01422 min +0.00898 max +0.01893 | finite True
+RESULT implied token gains V1 seed3: 1.01265 1.01439 1.01505 1.01211 1.01860 1.01541 1.01265 1.00917 1.01676 1.01112 1.01556 1.01500 1.01633 1.01225 1.01257 1.00898 1.01157 1.01215 1.01422 1.01846 1.01577 1.01536 1.01337 1.01430 1.01217 1.01700 1.01893 1.01839 1.00965 1.01235 1.01354 1.01501
+RESULT V1 seed4: input equal to torch rounding True
+RESULT V1 seed4: implied gain - 1 mean +0.01330 median +0.01286 min +0.00983 max +0.01810 | finite True
+RESULT implied token gains V1 seed4: 1.01179 1.01423 1.01442 1.01362 1.01157 1.01384 1.01604 1.01481 1.01069 1.01438 1.01461 1.01246 1.01286 1.01626 1.00995 1.01264 1.01195 1.01190 1.01181 1.01315 1.01740 1.01349 1.01349 1.01626 1.01446 1.01200 1.01285 1.00983 1.01094 1.01270 1.01810 1.01125
+RESULT V1 large: input equal to torch rounding True
+RESULT V1 large: implied gain - 1 mean +0.00139 median +0.00139 min +0.00139 max +0.00139 | finite True
+RESULT implied token gains V1 large: 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139
+RESULT V1: process finished
+RESULT V2 seed0: input equal to torch rounding True
+RESULT V2 seed0: implied gain - 1 mean +0.01474 median +0.01437 min +0.01075 max +0.02078 | finite True
+RESULT implied token gains V2 seed0: 1.01440 1.01656 1.01485 1.01372 1.01075 1.01198 1.01392 1.01480 1.01484 1.01418 1.01764 1.02078 1.01297 1.01426 1.01583 1.01673 1.01571 1.01336 1.01210 1.01180 1.01778 1.01759 1.01388 1.01904 1.01498 1.01675 1.01561 1.01305 1.01385 1.01437 1.01181 1.01189
+RESULT V2 seed1: input equal to torch rounding True
+RESULT V2 seed1: implied gain - 1 mean +0.01470 median +0.01476 min +0.01036 max +0.02123 | finite True
+RESULT implied token gains V2 seed1: 1.02123 1.01776 1.01696 1.01520 1.01096 1.01557 1.01614 1.01036 1.01284 1.01604 1.01597 1.01220 1.01456 1.01043 1.01354 1.01543 1.02116 1.01571 1.01088 1.01146 1.01476 1.01571 1.01531 1.01335 1.01393 1.01183 1.01321 1.01575 1.01453 1.01187 1.01617 1.01945
+RESULT V2 seed2: input equal to torch rounding True
+RESULT V2 seed2: implied gain - 1 mean +0.01504 median +0.01473 min +0.01150 max +0.02196 | finite True
+RESULT implied token gains V2 seed2: 1.01473 1.01298 1.01584 1.01775 1.01517 1.01690 1.01324 1.01326 1.01744 1.01598 1.01169 1.01150 1.02196 1.01875 1.01200 1.01715 1.01532 1.01375 1.01333 1.01587 1.01477 1.01779 1.01747 1.01704 1.01432 1.01448 1.01339 1.01542 1.01458 1.01170 1.01222 1.01359
+RESULT V2 seed3: input equal to torch rounding True
+RESULT V2 seed3: implied gain - 1 mean +0.01442 median +0.01422 min +0.00965 max +0.01983 | finite True
+RESULT implied token gains V2 seed3: 1.01265 1.01439 1.01505 1.01211 1.01860 1.01541 1.01265 1.01296 1.01676 1.01112 1.01556 1.01500 1.01983 1.01225 1.01257 1.01234 1.01157 1.01215 1.01422 1.01846 1.01577 1.01536 1.01337 1.01430 1.01217 1.01700 1.01893 1.01839 1.00965 1.01235 1.01354 1.01501
+RESULT V2 seed4: input equal to torch rounding True
+RESULT V2 seed4: implied gain - 1 mean +0.01443 median +0.01442 min +0.00983 max +0.01813 | finite True
+RESULT implied token gains V2 seed4: 1.01525 1.01423 1.01442 1.01362 1.01157 1.01384 1.01604 1.01481 1.01069 1.01813 1.01461 1.01246 1.01286 1.01626 1.01357 1.01608 1.01541 1.01190 1.01545 1.01315 1.01740 1.01349 1.01349 1.01626 1.01795 1.01200 1.01285 1.00983 1.01470 1.01634 1.01810 1.01488
+RESULT V2 large: input equal to torch rounding True
+RESULT V2 large: implied gain - 1 mean +0.00139 median +0.00139 min +0.00139 max +0.00139 | finite True
+RESULT implied token gains V2 large: 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139
+RESULT V2: process finished
+RESULT V3 seed0: input equal to torch rounding True
+RESULT V3 seed0: implied gain - 1 mean +0.00110 median +0.00110 min +0.00098 max +0.00121 | finite True
+RESULT implied token gains V3 seed0: 1.00116 1.00118 1.00108 1.00115 1.00098 1.00103 1.00110 1.00105 1.00118 1.00108 1.00110 1.00107 1.00105 1.00110 1.00108 1.00118 1.00103 1.00114 1.00098 1.00110 1.00113 1.00104 1.00112 1.00100 1.00103 1.00106 1.00113 1.00117 1.00106 1.00120 1.00121 1.00110
+RESULT V3 seed1: input equal to torch rounding True
+RESULT V3 seed1: implied gain - 1 mean +0.00108 median +0.00109 min +0.00100 max +0.00116 | finite True
+RESULT implied token gains V3 seed1: 1.00109 1.00105 1.00100 1.00106 1.00112 1.00106 1.00102 1.00106 1.00110 1.00116 1.00100 1.00109 1.00102 1.00112 1.00109 1.00108 1.00112 1.00105 1.00111 1.00109 1.00109 1.00106 1.00111 1.00102 1.00112 1.00115 1.00109 1.00108 1.00106 1.00106 1.00115 1.00112
+RESULT V3 seed2: input equal to torch rounding True
+RESULT V3 seed2: implied gain - 1 mean +0.00110 median +0.00109 min +0.00101 max +0.00122 | finite True
+RESULT implied token gains V3 seed2: 1.00108 1.00102 1.00112 1.00114 1.00107 1.00122 1.00115 1.00112 1.00102 1.00108 1.00101 1.00114 1.00106 1.00115 1.00107 1.00112 1.00109 1.00115 1.00110 1.00111 1.00101 1.00122 1.00118 1.00103 1.00110 1.00109 1.00103 1.00112 1.00107 1.00106 1.00116 1.00103
+RESULT V3 seed3: input equal to torch rounding True
+RESULT V3 seed3: implied gain - 1 mean +0.00107 median +0.00107 min +0.00092 max +0.00118 | finite True
+RESULT implied token gains V3 seed3: 1.00103 1.00100 1.00113 1.00092 1.00107 1.00106 1.00116 1.00111 1.00118 1.00105 1.00114 1.00111 1.00109 1.00099 1.00097 1.00104 1.00100 1.00115 1.00105 1.00109 1.00110 1.00098 1.00117 1.00111 1.00107 1.00105 1.00107 1.00097 1.00112 1.00117 1.00112 1.00109
+RESULT V3 seed4: input equal to torch rounding True
+RESULT V3 seed4: implied gain - 1 mean +0.00110 median +0.00110 min +0.00094 max +0.00122 | finite True
+RESULT implied token gains V3 seed4: 1.00117 1.00110 1.00108 1.00114 1.00101 1.00109 1.00114 1.00112 1.00104 1.00099 1.00100 1.00115 1.00117 1.00107 1.00106 1.00119 1.00115 1.00107 1.00111 1.00110 1.00120 1.00108 1.00110 1.00114 1.00102 1.00114 1.00115 1.00111 1.00094 1.00122 1.00115 1.00104
+RESULT V3 large: input equal to torch rounding True
+RESULT V3 large: implied gain - 1 mean +0.00139 median +0.00139 min +0.00139 max +0.00139 | finite True
+RESULT implied token gains V3 large: 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139
+RESULT V3: process finished
+RESULT V4 seed0: input equal to torch rounding True
+RESULT V4 seed0: implied gain - 1 mean +0.00164 median +0.00166 min +0.00091 max +0.00201 | finite True
+RESULT implied token gains V4 seed0: 1.00172 1.00187 1.00153 1.00181 1.00183 1.00189 1.00201 1.00156 1.00174 1.00178 1.00171 1.00144 1.00182 1.00172 1.00182 1.00154 1.00158 1.00173 1.00133 1.00149 1.00152 1.00185 1.00138 1.00179 1.00163 1.00178 1.00091 1.00166 1.00126 1.00162 1.00164 1.00154
+RESULT V4 seed1: input equal to torch rounding True
+RESULT V4 seed1: implied gain - 1 mean +0.00163 median +0.00163 min +0.00122 max +0.00203 | finite True
+RESULT implied token gains V4 seed1: 1.00161 1.00166 1.00176 1.00169 1.00174 1.00162 1.00181 1.00163 1.00149 1.00203 1.00177 1.00183 1.00167 1.00185 1.00134 1.00159 1.00157 1.00169 1.00155 1.00191 1.00145 1.00170 1.00171 1.00141 1.00135 1.00156 1.00162 1.00174 1.00141 1.00122 1.00187 1.00128
+RESULT V4 seed2: input equal to torch rounding True
+RESULT V4 seed2: implied gain - 1 mean +0.00162 median +0.00158 min +0.00121 max +0.00210 | finite True
+RESULT implied token gains V4 seed2: 1.00152 1.00185 1.00153 1.00189 1.00158 1.00160 1.00135 1.00163 1.00157 1.00184 1.00155 1.00157 1.00182 1.00190 1.00128 1.00151 1.00121 1.00135 1.00150 1.00168 1.00169 1.00175 1.00183 1.00151 1.00190 1.00179 1.00141 1.00168 1.00165 1.00147 1.00144 1.00210
+RESULT V4 seed3: input equal to torch rounding True
+RESULT V4 seed3: implied gain - 1 mean +0.00166 median +0.00160 min +0.00128 max +0.00208 | finite True
+RESULT implied token gains V4 seed3: 1.00171 1.00147 1.00201 1.00167 1.00183 1.00128 1.00186 1.00195 1.00174 1.00147 1.00151 1.00155 1.00165 1.00143 1.00160 1.00145 1.00134 1.00148 1.00160 1.00195 1.00197 1.00141 1.00152 1.00155 1.00164 1.00153 1.00180 1.00181 1.00153 1.00193 1.00181 1.00208
+RESULT V4 seed4: input equal to torch rounding True
+RESULT V4 seed4: implied gain - 1 mean +0.00160 median +0.00158 min +0.00119 max +0.00231 | finite True
+RESULT implied token gains V4 seed4: 1.00142 1.00159 1.00147 1.00160 1.00189 1.00187 1.00172 1.00231 1.00153 1.00158 1.00130 1.00119 1.00197 1.00186 1.00127 1.00160 1.00146 1.00152 1.00147 1.00137 1.00174 1.00196 1.00164 1.00139 1.00157 1.00136 1.00179 1.00141 1.00148 1.00158 1.00170 1.00168
+RESULT V4 large: input equal to torch rounding True
+RESULT V4 large: implied gain - 1 mean +0.00139 median +0.00139 min +0.00139 max +0.00139 | finite True
+RESULT implied token gains V4 large: 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139 1.00139
+RESULT V4: process finished
+RESULT H6 seed0: V1 +0.01342 | V2 +0.01474 | V3 +0.00110 | V4 +0.00164 | fused legacy +0.01253 | |V1 - fused legacy| 0.00089
+RESULT H6 seed1: V1 +0.01369 | V2 +0.01470 | V3 +0.00108 | V4 +0.00163 | fused legacy +0.01276 | |V1 - fused legacy| 0.00093
+RESULT H6 seed2: V1 +0.01402 | V2 +0.01504 | V3 +0.00110 | V4 +0.00162 | fused legacy +0.01309 | |V1 - fused legacy| 0.00093
+RESULT H6 seed3: V1 +0.01409 | V2 +0.01442 | V3 +0.00107 | V4 +0.00166 | fused legacy +0.01318 | |V1 - fused legacy| 0.00091
+RESULT H6 seed4: V1 +0.01330 | V2 +0.01443 | V3 +0.00110 | V4 +0.00160 | fused legacy +0.01227 | |V1 - fused legacy| 0.00103
+RESULT H6 large (not in the decision): V1 +0.00139 | V2 +0.00139 | V3 +0.00139 | V4 +0.00139
+RESULT enforce effect seed0: V2 - V1 +0.00132 | fused default - fused legacy +0.00134 (reported, not decided)
+RESULT enforce effect seed1: V2 - V1 +0.00101 | fused default - fused legacy +0.00093 (reported, not decided)
+RESULT enforce effect seed2: V2 - V1 +0.00102 | fused default - fused legacy +0.00091 (reported, not decided)
+RESULT enforce effect seed3: V2 - V1 +0.00033 | fused default - fused legacy +0.00035 (reported, not decided)
+RESULT enforce effect seed4: V2 - V1 +0.00113 | fused default - fused legacy +0.00117 (reported, not decided)
+RESULT correlation seed0: V1 vs fused legacy 0.99, V2 vs fused default 0.99 (reported, not decided)
+RESULT correlation seed1: V1 vs fused legacy 0.99, V2 vs fused default 0.99 (reported, not decided)
+RESULT correlation seed2: V1 vs fused legacy 0.98, V2 vs fused default 0.99 (reported, not decided)
+RESULT correlation seed3: V1 vs fused legacy 0.99, V2 vs fused default 0.99 (reported, not decided)
+RESULT correlation seed4: V1 vs fused legacy 0.99, V2 vs fused default 0.99 (reported, not decided)
+RESULT H6 decision: located in cross-tile accumulation (rule 1 True; V4 > 1.0% on 0 seeds; V1 <= 0.3% on 0 seeds)
