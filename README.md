@@ -34,8 +34,8 @@ ttsim, Wormhole, BF16, accuracy only (no timing), from `results/ttsim/phase0.txt
 FP32 dest accumulation lowers the error that remains after removing the gain, but raises the
 gain error, so the total error is larger. Phases 2 and 2b below exclude math fidelity as the
 cause and locate the 16-bit dest bias in the reduction of a composed chain. Phase 3 refutes the
-first source-based hypothesis for the larger FP32 dest bias of the fused kernel, which is still
-not located.
+first source-based hypothesis for the larger FP32 dest bias of the fused kernel and then locates
+it, in ttsim, in the accumulation of the running row sum across tiles in `reduce_tile`.
 
 ### ttsim phase 2
 
@@ -126,11 +126,42 @@ model with the FP32 default run is 0.60 to 0.85. Examined after the run, from th
 lines: `legacy_reduction=True` changes only 3 to 11 of the 32 per-token gains per seed, always
 downward, by 0.15% to 0.69% (relative), and leaves the others equal to the printed five decimals.
 
-Next hypothesis, not tested: the truncation-like pattern is real but sits in what both
-`reduce_tile` paths share and the matmul reduction lacks, the move of the running sum through
-SrcB. TF32 precision there would explain only about +0.17%
+Next hypothesis after 3b, tested in 3c below: the truncation-like pattern is real but sits in
+what both `reduce_tile` paths share and the matmul reduction lacks, the move of the running sum
+through SrcB. TF32 precision there would explain only about +0.17%
 (`docs/ttsim_phase3_source_notes.md`, H1 test 1), so the effective precision would have to be
 near BF16.
+
+**3c, kernels of our own.** Feasibility (`results/ttsim/phase3c_spike.txt`): kernels written for
+this repository (`kernels/ttsim/`) run on ttsim through `ttnn.generic_op` with inline source; one
+BF16 tile copied DRAM -> L1 -> DRAM, and through dest, is bit-exact.
+
+Test of H6 (plan `docs/ttsim_phase3c_plan.md`, committed before the run; result
+`results/ttsim/phase3c.txt`, valid). H6: the bias comes from accumulating the running row sum
+across the 18 tiles in `reduce_tile` REDUCE_ROW; the sum within one tile is accurate, and a matmul
+reduction does not have the bias. Our program computes only the per-row sum of squares (FP32 dest,
+HiFi4, Float32 output). The metric is the implied gain - 1, `sqrt(exact / device sum) - 1` per
+token, averaged over the 32 tokens.
+
+| Variant (seeds 0-4) | implied gain - 1 |
+|---|---|
+| V1 `reduce_tile`, 18 tiles accumulated in dest | +1.33% to +1.41% |
+| fused `ttnn.rms_norm`, `legacy_reduction=True` (phase 3b, kernel gain - 1) | +1.23% to +1.32% |
+| V3 matmul reduction, 18 tiles accumulated in dest | +0.11% |
+| V4 `reduce_tile` per tile, partial sums added in FP64 on the host | +0.16% to +0.17% |
+
+Decision by the plan's rule: **located in cross-tile accumulation**. Reported without a decision:
+V2 (V1 with `enforce_fp32_accumulation`) minus V1 matches fused default minus fused legacy within
+0.011 percentage points on every seed, and the per-token correlation with the fused kernel is 0.98
+to 0.99 (V1 with legacy, V2 with default).
+
+Compared after the run: the V1 per-token gains equal the committed model in
+`results/ttsim/h1_model.txt` to the printed five decimals in 184 of 192 tokens; of the other 8,
+five differ by 0.32% to 0.39% (about one BF16 step of the running sum) and three only in the last
+printed digit. So on ttsim the running sum behaves as if truncated to BF16 after each tile, with or
+without `enforce_fp32_accumulation`. The enforce path raises the gain of 3 to 11 of the 32 tokens
+per seed further, by 0.20 to 0.68 percentage points (0.03 to 0.13 points averaged over a seed).
+Phase 3b was right that this path is not the main cause, and wrong about where the truncation is.
 
 ## Interpretation
 
@@ -183,7 +214,10 @@ kernels were not counted in compiled mode.
    observe only its output, so they cannot show where inside the fused kernel the gain arises,
    and ttsim may not model hardware behaviour. The composed chain of phase 2b rounds every
    intermediate to BF16 in DRAM, while the fused kernel does not. A refuted H1 (phase 3b) says
-   nothing about which other step causes the bias.
+   nothing about which other step causes the bias. Phase 3c locates the bias in ttsim only;
+   silicon is not tested. Our kernel is not the fused kernel, and the 0.09 to 0.10 percentage
+   points between V1 and fused legacy are not located. The instruction, or the part of the
+   ttsim model, behind the truncation is not identified.
 
 ## Reproduction
 
@@ -214,8 +248,10 @@ kernels were not counted in compiled mode.
    The benchmark refuses to overwrite existing results.
 
 4. **ttsim**: `notebooks/ttsim_phase0.ipynb` (phase 0), `notebooks/ttsim_phase2.ipynb` (phase 2),
-   `notebooks/ttsim_phase2b.ipynb` (phase 2b), `notebooks/ttsim_phase3b.ipynb` (phase 3b). The
-   phase 3b prediction is written on a CPU by `python scripts/predict_h1.py`.
+   `notebooks/ttsim_phase2b.ipynb` (phase 2b), `notebooks/ttsim_phase3b.ipynb` (phase 3b),
+   `notebooks/ttsim_phase3c_spike.ipynb` and `notebooks/ttsim_phase3c.ipynb` (phase 3c; they read
+   the kernels in `kernels/ttsim/` from the cloned repository). The phase 3b prediction is
+   written on a CPU by `python scripts/predict_h1.py`.
 
 ## Repository layout
 
@@ -225,10 +261,11 @@ src/rmsnorm_oracle/   reference, implementations, error budget, mutants, metrics
 tests/                cpu, gpu and ttsim tests (pytest markers)
 benchmarks/           decode_latency.py: the preregistered T4 measurement
 scripts/              make_model_reference.py (CPU model reference), predict_h1.py (H1 model)
-docs/                 T4 preregistration, ttsim plans (phases 2, 2b, 3b), phase 3 source notes
+docs/                 T4 preregistration, ttsim plans (phases 2, 2b, 3b, 3c), phase 3 source notes
+kernels/ttsim/        our own ttsim kernels: spike/ (feasibility), reduce/ (phase 3c)
 results/t4/           T4 test logs, latency results, reference hashes
 results/ttsim/        ttsim accuracy results and the H1 model prediction
-notebooks/            ttsim notebooks (phases 0, 2, 2b, 3b)
+notebooks/            ttsim notebooks (phases 0, 2, 2b, 3b, 3c)
 envs/                 pinned CI environment
 ```
 
