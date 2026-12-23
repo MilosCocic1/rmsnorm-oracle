@@ -32,8 +32,9 @@ ttsim, Wormhole, BF16, accuracy only (no timing), from `results/ttsim/phase0.txt
 | `rms_norm`, HiFi4, FP32 dest | 1.42e-02 | 1.01374 | 3.63e-03 |
 
 FP32 dest accumulation lowers the error that remains after removing the gain, but raises the
-gain error, so the total error is larger. Phase 2 below shows that math fidelity is not the
-cause; the cause is still not explained.
+gain error, so the total error is larger. Phases 2 and 2b below exclude math fidelity as the
+cause and locate the 16-bit dest bias in the reduction of a composed chain; the larger FP32 dest
+bias of the fused kernel is not located.
 
 ### ttsim phase 2
 
@@ -57,6 +58,42 @@ With an FP32 dest every per-token gain is above 1.008 (32 tokens x 5 seeds, both
 Observed outside the plan: on the large-activation input all four configurations give the
 kernel gain of the BF16 format alone (0.99805), so the bias depends on the input. This is a
 hypothesis, not an explanation. All numbers in this section: `results/ttsim/phase2.txt`.
+
+### ttsim phase 2b
+
+RMSNorm composed of separate TT-NN ops (multiply, sum and scale or mean, add, rsqrt, multiply),
+with each op's local error measured against FP64 of the same op on its actual device input, and
+each step's first-order contribution to the gain; the fused kernel runs alongside on the same
+inputs. Plan committed before the run: `docs/ttsim_phase2b_plan.md`; result:
+`results/ttsim/phase2b.txt` (valid; the step contributions add up to the measured gain within
+5e-5 in all 20 seed, chain and dest cases).
+
+| Chain, dest | composed kernel gain - 1, seeds 0-4 | fused kernel gain - 1 | Q1 reproduced | Q2 located |
+|---|---|---|---|---|
+| mean, 16-bit | +0.40% to +0.49% | +0.37% to +0.68% | yes | in mean |
+| mean, FP32 | +0.05% to +0.13% | +1.34% to +1.40% | no | not decidable |
+| sum and scale, 16-bit | -0.05% to -0.21% | +0.37% to +0.68% | no | not decidable |
+| sum and scale, FP32 | +0.06% to +0.13% | +1.34% to +1.40% | no | not decidable |
+
+Q2 is not decidable where `|g - 1| < 2e-3` on some seed, as the plan defines. All numbers in this
+section: `results/ttsim/phase2b.txt`.
+
+1. **16-bit dest.** In the composed chain the bias comes from `ttnn.mean`, whose output is 0.8%
+   to 1.1% too small (median local error), and it reproduces the fused bias in sign and size.
+   This makes the reduction a strong candidate for the fused kernel, not a proof, since the
+   composed chain is not the fused kernel.
+2. **FP32 dest.** The fused bias of about +1.4% is not reproduced. In the composed chain the FP32
+   dest makes the reduction more accurate (median local error of mean -0.19% to -0.28%), while in
+   the fused kernel it makes the gain error larger. The large fused bias therefore arises in
+   something specific to the fused kernel; with phase 2, math fidelity is also excluded. It is
+   not explained.
+3. **Hypothesis, not a measurement.** The scale step (multiply by 1/576) has a median local error
+   of -0.18% to -0.32%, and the mean with an FP32 dest -0.19% to -0.28%. Truncating 1/576 to BF16
+   gives -0.244%, rounding it to nearest gives +0.195%, so the data are consistent with the scalar
+   1/N being truncated to BF16. The medians include the per-token rounding of the output.
+4. **Large input (Q3).** Every chain and the fused kernel give a kernel gain - 1 of -0.195%, the
+   same as the BF16 format alone on that input (kernel gain 0.99805); there is no bias beyond the
+   format.
 
 ## Interpretation
 
@@ -107,7 +144,8 @@ kernels were not counted in compiled mode.
    one gain over all 32 tokens; phase 2 used five seeds, per-token gains and one structured
    input, one tensor shape and BF16 only. The experiments change the kernel configuration and
    observe only its output, so they cannot show where inside the fused kernel the gain arises,
-   and ttsim may not model hardware behaviour.
+   and ttsim may not model hardware behaviour. The composed chain of phase 2b rounds every
+   intermediate to BF16 in DRAM, while the fused kernel does not.
 
 ## Reproduction
 
@@ -137,7 +175,8 @@ kernels were not counted in compiled mode.
 
    The benchmark refuses to overwrite existing results.
 
-4. **ttsim**: `notebooks/ttsim_phase0.ipynb` (phase 0), `notebooks/ttsim_phase2.ipynb` (phase 2).
+4. **ttsim**: `notebooks/ttsim_phase0.ipynb` (phase 0), `notebooks/ttsim_phase2.ipynb` (phase 2),
+   `notebooks/ttsim_phase2b.ipynb` (phase 2b).
 
 ## Repository layout
 
