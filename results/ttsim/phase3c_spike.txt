@@ -1,0 +1,12 @@
+# Colab CPU, ttsim Wormhole, 2026-12-23 10:35 UTC
+RESULT versions: ttnn 0.72.0 | torch 2.16.0+cpu | ttsim v1.9.1 wh | sfpi 7.52.0 | rmsnorm-oracle ac8593b9a8fb65775b97de06b6a9de8b40eb4a8a
+RESULT API: ttnn.generic_op(io_tensors, ttnn.ProgramDescriptor(kernels=[ttnn.KernelDescriptor(kernel_source=<file text>, source_type=ttnn.KernelDescriptor.SourceType.SOURCE_CODE, core_ranges, compile_time_args, runtime_args=ttnn.RuntimeArgs(), config=ttnn.ReaderConfigDescriptor() | ttnn.WriterConfigDescriptor() | ttnn.ComputeConfigDescriptor())], semaphores=[], cbs=[ttnn.CBDescriptor(total_size, core_ranges, [ttnn.CBFormatDescriptor(buffer_index, ttnn.bfloat16, page_size)])]))
+RESULT kernel reader_one_tile.cpp: sha256 417e6ddedf3669b1cb0a4249e10a7e7ee7e9420071128710a703002c8f2ae0ff
+RESULT kernel writer_one_tile.cpp: sha256 e684c1741e9700b74eb7163811b9b898248289e29cecd1834b953d192fd41a6a
+RESULT test a (dataflow only): bit-exact True (0 of 1024 values differ)
+RESULT test a (dataflow only): first call (JIT build + run) 0.9 s, second call (cached program) 0.0 s, difference 0.9 s
+RESULT kernel reader_one_tile.cpp: sha256 417e6ddedf3669b1cb0a4249e10a7e7ee7e9420071128710a703002c8f2ae0ff
+RESULT kernel writer_one_tile.cpp: sha256 e684c1741e9700b74eb7163811b9b898248289e29cecd1834b953d192fd41a6a
+RESULT kernel copy_through_dest.cpp: sha256 f85342b8bcb00d6c307cd5471adf9262db7d73fd5a62e52cb568f25da075610e
+RESULT test b (with compute): bit-exact True (0 of 1024 values differ)
+RESULT test b (with compute): first call (JIT build + run) 3.1 s, second call (cached program) 0.0 s, difference 3.1 s
