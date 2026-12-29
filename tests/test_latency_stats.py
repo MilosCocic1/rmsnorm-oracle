@@ -115,3 +115,42 @@ def test_valid_run_has_no_reasons() -> None:
 def test_each_preregistered_condition_invalidates(change: dict[str, object], fragment: str) -> None:
     reasons = ls.invalid_reasons(**(valid_inputs() | change))
     assert len(reasons) == 1 and fragment in reasons[0]
+
+
+@pytest.mark.cpu
+@pytest.mark.parametrize(
+    ("original", "fused", "expected"),
+    [
+        (100.0, 85.0, "success"),  # 1 - 0.85 = 0.15000000000000002
+        (100.0, 90.0, "unresolved"),  # 1 - 0.9 = 0.09999999999999998
+        (100.0, 90.01, "failure"),
+    ],
+)
+def test_h2_decision_through_reduction(original: float, fused: float, expected: str) -> None:
+    assert ls.decide_h2(ls.reduction(original, fused)) == expected
+
+
+@pytest.mark.cpu
+@pytest.mark.parametrize(
+    ("fused", "expected"),
+    [(95.0, "supported"), (105.0, "supported"), (105.01, "rejected"), (94.99, "rejected")],
+)
+def test_h3_decision_through_reduction(fused: float, expected: str) -> None:
+    assert ls.decide_h3(ls.reduction(100.0, fused))["decision"] == expected
+
+
+@pytest.mark.cpu
+def test_control_at_the_limit_through_deviation_is_valid() -> None:
+    at_limit = ls.control_deviation(100.0, 103.0)  # 0.030000000000000027
+    reasons = ls.invalid_reasons({"H2 fp32": at_limit}, [], [], "Tesla T4", "2.14.1+cu130", True)
+    assert reasons == []
+    above = ls.control_deviation(100.0, 103.01)
+    assert ls.invalid_reasons({"H2 fp32": above}, [], [], "Tesla T4", "2.14.1+cu130", True)
+
+
+@pytest.mark.cpu
+def test_missing_tests() -> None:
+    assert ls.missing_tests(["a", "b"], ["b", "a"]) == []
+    missing = ls.missing_tests(["a", "b", "c"], ["a"])
+    assert missing == ["gpu test not run: b", "gpu test not run: c"]
+    assert ls.missing_tests([], ["a"]) == ["no gpu tests were collected"]

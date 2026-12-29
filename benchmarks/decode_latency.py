@@ -224,17 +224,30 @@ def check_graphs(rms_norm_nodes: dict[str, list[int]]) -> None:
             sys.exit(f"compiled graphs for {v} are {graphs}; H3 would not measure {v}")
 
 
-def failed_gpu_tests(report: Path) -> list[str]:
-    """Return the gpu tests that did not pass, read from the pytest JUnit XML report."""
+def collected_gpu_tests() -> list[str]:
+    """Return the ids of all gpu tests that pytest collects in this checkout."""
+    command = [sys.executable, "-m", "pytest", "-m", "gpu", "--collect-only", "-q"]
+    out = subprocess.run(
+        [*command, "-p", "no:cacheprovider"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    ).stdout
+    return [line.strip() for line in out.splitlines() if "::" in line]
+
+
+def failed_gpu_tests(report: Path, expected: list[str]) -> list[str]:
+    """Return the gpu tests that did not pass or did not run, from the JUnit XML report."""
     if not report.is_file():
         return [f"no pytest report at {report}"]
     cases = list(ElementTree.parse(report).getroot().iter("testcase"))
+    ids = [f"{c.get('classname', '').replace('.', '/')}.py::{c.get('name')}" for c in cases]
     failed = [
-        f"{c.get('classname')}::{c.get('name')}"
-        for c in cases
+        test_id
+        for test_id, c in zip(ids, cases, strict=True)
         if any(child.tag in ("failure", "error", "skipped") for child in c)
     ]
-    return failed if cases else ["the pytest report contains no tests"]
+    return failed + ls.missing_tests(expected, ids)
 
 
 def load_model(dtype: torch.dtype) -> PreTrainedModel:
@@ -317,7 +330,7 @@ def main() -> None:
     reasons = ls.invalid_reasons(
         deviations,
         h4_failures,
-        failed_gpu_tests(args.gpu_tests),
+        failed_gpu_tests(args.gpu_tests, collected_gpu_tests()),
         result["device"],
         torch.__version__,
         ref is not None,

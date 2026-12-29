@@ -100,3 +100,9 @@ def test_gain_catches_divide_by_n_minus_1_in_bf16() -> None:
     )
     # ... but the gain averages the roundings away and the systematic scale error remains.
     assert abs(gain(actual, expected) - 1) > gain_tolerance(dtype, HIDDEN, expected)
+
+
+@pytest.mark.cpu
+def test_gain_tolerance_rejects_an_all_zero_reference() -> None:
+    with pytest.raises(ValueError, match="all zeros"):
+        gain_tolerance(torch.bfloat16, HIDDEN, torch.zeros(4, HIDDEN, dtype=torch.float64))

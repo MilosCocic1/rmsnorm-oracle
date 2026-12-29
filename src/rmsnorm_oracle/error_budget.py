@@ -103,5 +103,8 @@ def gain_tolerance(
     k = math.ceil((hidden + 3) / 2) + 2
     systematic = k * u32 / (1 - k * u32) + (0.0 if dtype == torch.float32 else u32)
     e2 = expected.double().square()
-    n_eff = (e2.sum() ** 2 / e2.square().sum()).item()
+    e4_sum = e2.square().sum().item()
+    if e4_sum == 0:
+        raise ValueError("expected is all zeros: the gain is undefined")
+    n_eff = e2.sum().item() ** 2 / e4_sum
     return systematic + 2 * u * math.sqrt(math.log(2 / false_alarm) / n_eff)

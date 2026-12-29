@@ -12,8 +12,22 @@ H2_SUCCESS = 0.15
 H2_FAILURE = 0.10
 H3_BAND = 0.05
 CONTROL_LIMIT = 0.03
+# Ratios such as 1 - 90.0 / 100.0 land a few ulps off the threshold (0.09999999999999998), so a
+# value within float rounding of a threshold counts as equal to it.
+REL_TOL = 1e-9
+ABS_TOL = 1e-12
 EXPECTED_DEVICE = "Tesla T4"
 EXPECTED_TORCH = "2.14.1+cu130"
+
+
+def at_least(value: float, threshold: float) -> bool:
+    """Return ``value >= threshold``, counting a value within float rounding as equal."""
+    return value >= threshold or math.isclose(value, threshold, rel_tol=REL_TOL, abs_tol=ABS_TOL)
+
+
+def at_most(value: float, threshold: float) -> bool:
+    """Return ``value <= threshold``, counting a value within float rounding as equal."""
+    return value <= threshold or math.isclose(value, threshold, rel_tol=REL_TOL, abs_tol=ABS_TOL)
 
 
 def percentile(values: Sequence[float], q: float) -> float:
@@ -67,9 +81,9 @@ def per_round_ratios(
 
 def decide_h2(fp32_reduction: float) -> str:
     """Return ``success`` (>= 15%), ``unresolved`` (10% to 15%) or ``failure`` (< 10%)."""
-    if fp32_reduction >= H2_SUCCESS:
+    if at_least(fp32_reduction, H2_SUCCESS):
         return "success"
-    if fp32_reduction >= H2_FAILURE:
+    if at_least(fp32_reduction, H2_FAILURE):
         return "unresolved"
     return "failure"
 
@@ -80,7 +94,7 @@ def decide_h3(change: float) -> dict[str, str]:
     ``change = 1 - p50(fused) / p50(original)``; ``|change| <= 5%`` is supported.
     """
     direction = "fused shorter" if change > 0 else "fused longer" if change < 0 else "equal"
-    decision = "supported" if abs(change) <= H3_BAND else "rejected"
+    decision = "supported" if at_most(abs(change), H3_BAND) else "rejected"
     return {"decision": decision, "direction": direction}
 
 
@@ -122,7 +136,7 @@ def invalid_reasons(
     reasons = [
         f"control differs from original by {d:.2%} in {name} (limit 3%)"
         for name, d in control_deviations.items()
-        if not d <= CONTROL_LIMIT
+        if not at_most(d, CONTROL_LIMIT)
     ]
     reasons += [f"H4 failed: {f}" for f in h4_failures]
     reasons += [f"gpu test did not pass: {t}" for t in failed_gpu_tests]
@@ -133,3 +147,15 @@ def invalid_reasons(
     if not reference_ok:
         reasons.append("reference files do not match results/t4/model_reference.json")
     return reasons
+
+
+def missing_tests(expected: Sequence[str], reported: Sequence[str]) -> list[str]:
+    """Return the expected test ids that are absent from the report, in the expected order.
+
+    A report can be complete in what it contains and still miss tests, for example when pytest
+    ran a subset or an old report was kept; an empty ``expected`` is itself a reason.
+    """
+    if not expected:
+        return ["no gpu tests were collected"]
+    present = set(reported)
+    return [f"gpu test not run: {t}" for t in expected if t not in present]
